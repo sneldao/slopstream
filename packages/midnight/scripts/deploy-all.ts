@@ -29,6 +29,15 @@ const deploymentFile = path.resolve(
   "deployment.json",
 );
 
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+const logProviderCause = (err: unknown): string => {
+  const cause = (err as { cause?: unknown })?.cause;
+  if (cause instanceof Error) return ` cause=${cause.name}: ${cause.message}`;
+  return cause ? ` cause=${String(cause)}` : "";
+};
+
 const run = async (): Promise<void> => {
   const hasSeed = !!process.env.MIDNIGHT_WALLET_SEED;
   let seed: string;
@@ -52,23 +61,56 @@ const run = async (): Promise<void> => {
     // Join when an address env var is set (idempotent re-runs), else deploy.
     const poaAddress = process.env.PROOF_OF_ATTENTION_CONTRACT_ADDRESS;
     const poaProviders = stack.providersFor("proofofattention");
+    const deployWithSettlingRetry = async <T>(
+      label: string,
+      deploy: () => Promise<T>,
+    ): Promise<T> => {
+      // Back-to-back deployments can otherwise try to balance the next contract
+      // before the wallet has observed the change/DUST effects of the previous
+      // deployment transaction. Retry only the pre-submission balancing failure.
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
+        try {
+          return await deploy();
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          if (!message.includes("balanceTx rejected") || attempt === 3)
+            throw err;
+          logger.warn(
+            `${label}: balanceTx rejected before submission${logProviderCause(err)}; waiting 90s for wallet state to settle (attempt ${attempt}/3).`,
+          );
+          await sleep(90_000);
+        }
+      }
+      throw new Error("unreachable");
+    };
+
     const poa = poaAddress
       ? await ProofOfAttentionApi.join(poaProviders, poaAddress, logger)
-      : await ProofOfAttentionApi.deploy(poaProviders, logger);
+      : await deployWithSettlingRetry("ProofOfAttention", () =>
+          ProofOfAttentionApi.deploy(poaProviders, logger),
+        );
     logger.info(`ProofOfAttention: ${poa.deployedContractAddress}`);
+    logger.info("Waiting 45s before the next deployment transaction...");
+    await sleep(45_000);
 
     const rcAddress = process.env.REWARD_CLEARING_CONTRACT_ADDRESS;
     const rcProviders = stack.providersFor("rewardclearing");
     const rc = rcAddress
       ? await RewardClearingApi.join(rcProviders, rcAddress, logger)
-      : await RewardClearingApi.deploy(rcProviders, logger);
+      : await deployWithSettlingRetry("RewardClearing", () =>
+          RewardClearingApi.deploy(rcProviders, logger),
+        );
     logger.info(`RewardClearing: ${rc.deployedContractAddress}`);
+    logger.info("Waiting 45s before the next deployment transaction...");
+    await sleep(45_000);
 
     const prtAddress = process.env.PREVIEW_RIGHTS_CONTRACT_ADDRESS;
     const prtProviders = stack.providersFor("previewrightsthreshold");
     const prt = prtAddress
       ? await PreviewRightsApi.join(prtProviders, prtAddress, logger)
-      : await PreviewRightsApi.deploy(prtProviders, logger);
+      : await deployWithSettlingRetry("PreviewRightsThreshold", () =>
+          PreviewRightsApi.deploy(prtProviders, logger),
+        );
     logger.info(`PreviewRightsThreshold: ${prt.deployedContractAddress}`);
 
     const deployment = {
@@ -118,6 +160,8 @@ const run = async (): Promise<void> => {
 };
 
 run().catch((err) => {
-  logger.error(err instanceof Error ? err.message : String(err));
+  logger.error(
+    `${err instanceof Error ? err.message : String(err)}${logProviderCause(err)}`,
+  );
   process.exit(1);
 });
