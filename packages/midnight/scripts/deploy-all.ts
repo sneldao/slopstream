@@ -73,12 +73,12 @@ const run = async (): Promise<void> => {
 
     const deployment = {
       network: "midnight-preprod",
-      toolchain: { compact: "0.31.1", language: "0.23" },
+      toolchain: { compact: "0.36.1", language: "0.28" },
       deployedAt: new Date().toISOString(),
       contracts: {
         ProofOfAttention: {
           address: poa.deployedContractAddress,
-          deployTx: poa.deployedContract.deployTxData.public.txHash,
+          deployTx: poa.deployedContract.deployTxData.public.txId,
           circuits: [
             "submitAttentionProof",
             "setAttentionThreshold",
@@ -87,12 +87,12 @@ const run = async (): Promise<void> => {
         },
         RewardClearing: {
           address: rc.deployedContractAddress,
-          deployTx: rc.deployedContract.deployTxData.public.txHash,
+          deployTx: rc.deployedContract.deployTxData.public.txId,
           circuits: ["createRewardPool", "claimReward", "publicKey"],
         },
         PreviewRightsThreshold: {
           address: prt.deployedContractAddress,
-          deployTx: prt.deployedContract.deployTxData.public.txHash,
+          deployTx: prt.deployedContract.deployTxData.public.txId,
           circuits: [
             "setSpendThreshold",
             "recordSpend",
