@@ -11,7 +11,6 @@ import { createKeystore } from "@midnightntwrk/wallet-sdk";
 import {
   CustomForkingDustWallet,
   dustVariantConfigurations,
-  dustWalletProbes,
 } from "@midnightntwrk/wallet-sdk-dust-wallet";
 import { V1Builder } from "@midnightntwrk/wallet-sdk-dust-wallet/v1";
 import {
@@ -69,7 +68,11 @@ export const buildTunedMidnightWalletProvider = async (
   const dustConfigs = dustVariantConfigurations(dustBase);
   const dustConfigWithProbes = {
     ...dustBase,
-    ...dustWalletProbes(dustBase as never),
+    // Preprod is known to be past the ledger-9 boundary. Pinning the probe
+    // avoids a slow/fragile indexer version lookup and starts directly in the
+    // V2 variant that supports projections sync.
+    chainVersionProbe: async () =>
+      (config as { forks?: { v9?: bigint } }).forks?.v9 ?? 2_000_000n,
   } as never;
   const v2DustBuilder = new V2Builder()
     .withDefaults()
