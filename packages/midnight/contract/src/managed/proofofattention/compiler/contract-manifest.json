@@ -1,0 +1,79 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 3396,
+      "hash": "9ca048da7c50ec8f56cf9c8fae7328410737b8742f2617a08dd77d6d607b5eac"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 2932,
+      "hash": "93a05d6f4fc05a7f443be4586a455fee57582b9aeaec63d3279c9b982866dd73"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 80811,
+      "hash": "d702a5ff141439b84e610941a7240c885e740c53a8036b0fa308af293550d01f"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 2614,
+      "hash": "8f271b681d2d21e6f6e8393872f5fc2717d3ac835c5d19f5e898cad19f04dcdb"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "setAttentionThreshold.bzkir": {
+      "type": "file",
+      "size": 689,
+      "hash": "4c213d11a28731385fee20449afade2a7cb3533e5a7fba9fad0172a173e175e1"
+    },
+    "setAttentionThreshold.zkir": {
+      "type": "file",
+      "size": 2634,
+      "hash": "c94a48b76731b53832576bb1c11cbd38fb7cc567065aacbb636ba87b993d3490"
+    },
+    "submitAttentionProof.bzkir": {
+      "type": "file",
+      "size": 3184,
+      "hash": "ccf95bf0b521ff471278e696fde61b0e90c54281b92cb5b2e0db7ba3324918ef"
+    },
+    "submitAttentionProof.zkir": {
+      "type": "file",
+      "size": 11403,
+      "hash": "5a95c9f6bc88f5de4176b8d28b4806e49acd97fdea36293174979558dca19230"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "setAttentionThreshold.prover": {
+      "type": "file",
+      "size": 11277249,
+      "hash": "d99f82609b7b92f53cdde1e2cff3cbe213047f33412d9ee1349bb47df2f6352b"
+    },
+    "setAttentionThreshold.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "8a3026929f3f4b1c9e10114083fb78c28100024f07f1de9b3e4b6d64a433b230"
+    },
+    "submitAttentionProof.prover": {
+      "type": "file",
+      "size": 22551936,
+      "hash": "f65e05acaa861560a7a43d02b3b096233f627d132eea1fc7418dcae24f4da71c"
+    },
+    "submitAttentionProof.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "cd127870df546f63b3988c854881e048bec7b6d017e62986144f0e65545d27e6"
+    }
+  }
+}

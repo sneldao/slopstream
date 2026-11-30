@@ -21,7 +21,7 @@
 // The backend ledger (not the on-chain counter) remains authoritative for
 // clearing; the chain provides auditability + non-repudiation.
 
-pragma language_version 0.23;
+pragma language_version 0.28;
 
 import CompactStandardLibrary;
 

@@ -1,4 +1,4 @@
-import { CompiledContract } from "@midnight-ntwrk/midnight-js-protocol/compact-js";
+import { CompiledContract } from "@midnight-ntwrk/midnight-js-protocol/v9/compact-js";
 
 import * as CompiledProofOfAttention from "../contract/src/managed/proofofattention/contract/index.js";
 import * as CompiledRewardClearing from "../contract/src/managed/rewardclearing/contract/index.js";

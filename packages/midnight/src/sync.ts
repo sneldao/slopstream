@@ -1,12 +1,4 @@
-import type { FacadeState } from "@midnight-ntwrk/wallet-sdk-facade";
-
-/**
- * Sync predicates mirrored from the official Midnight bboard example
- * (example-bboard/bboard-cli/src/wallet-utils.ts). A wallet state emission
- * is only trustworthy once shielded, unshielded, AND dust all report
- * strictly-complete progress — otherwise a zero balance may just mean
- * "not synced yet", and tight polling loops OOM during initial sync.
- */
+/** Sync predicates for the ledger-9 wallet facade state shape. */
 const isProgressStrictlyComplete = (progress: unknown): boolean => {
   if (!progress || typeof progress !== "object") return false;
   const candidate = progress as { isStrictlyComplete?: unknown };
@@ -14,7 +6,13 @@ const isProgressStrictlyComplete = (progress: unknown): boolean => {
   return (candidate.isStrictlyComplete as () => boolean)();
 };
 
-export const isFacadeStateSynced = (state: FacadeState): boolean =>
-  isProgressStrictlyComplete(state.shielded.state.progress) &&
-  isProgressStrictlyComplete(state.dust.state.progress) &&
-  isProgressStrictlyComplete(state.unshielded.progress);
+export const isFacadeStateSynced = (state: {
+  shielded?: { progress?: unknown };
+  dust?: { progress?: unknown };
+  unshielded?: { progress?: unknown };
+  protocol?: { _tag?: string };
+}): boolean =>
+  isProgressStrictlyComplete(state.shielded?.progress) &&
+  isProgressStrictlyComplete(state.dust?.progress) &&
+  isProgressStrictlyComplete(state.unshielded?.progress) &&
+  state.protocol?._tag === "Settled";

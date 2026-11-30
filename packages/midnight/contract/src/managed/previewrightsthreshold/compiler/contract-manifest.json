@@ -1,0 +1,99 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 2807,
+      "hash": "406739700f304e4c4792eb4a4ef09b66f6d08de437c559b6fb2ef2338fc32c6e"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 2840,
+      "hash": "6094e86ee2788a796f68470a378f03463c7a81f3e36f55fc7d4ec64460eb08c5"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 57548,
+      "hash": "5daedd68cab9a604b9662c7ec5a0589f4571553e389f49e48b786eda522bf207"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 1999,
+      "hash": "9e058938fb30ea1c52eec65c89a38cfce398ec18cb858e29d134e7c138d120b5"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "proveQualification.bzkir": {
+      "type": "file",
+      "size": 597,
+      "hash": "0c2d7d4b6deeb26c9390e7b2cf5c4c5634b0f473d8a2137e1e6585d403744450"
+    },
+    "proveQualification.zkir": {
+      "type": "file",
+      "size": 2448,
+      "hash": "5ebd5ec3e0aa9ff6cc6f6b004c07ad6ac53e59b3920d01e14830fdd72c9c80fd"
+    },
+    "recordSpend.bzkir": {
+      "type": "file",
+      "size": 1060,
+      "hash": "d921dffefebe740c503f3aea85894950044505366309b352d7f5daf28fb2684d"
+    },
+    "recordSpend.zkir": {
+      "type": "file",
+      "size": 3864,
+      "hash": "0a78804d45dea97e4a978b77e2810d6066e4899028d07768ce756f9abc9cf20b"
+    },
+    "setSpendThreshold.bzkir": {
+      "type": "file",
+      "size": 690,
+      "hash": "66fda65ced906c8b64d668585c954fd8d3bc7f4688fcc12920217662579a71a3"
+    },
+    "setSpendThreshold.zkir": {
+      "type": "file",
+      "size": 2634,
+      "hash": "4178935f8f393dc2eca129dd4dfc6f37908b547a14a7941c6612a5fa4c8ffeea"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "proveQualification.prover": {
+      "type": "file",
+      "size": 11277157,
+      "hash": "b2a742ba7ad0359f9364d66200ae766cf1bf9acc68fea748fc64cacac333918b"
+    },
+    "proveQualification.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "07b732e8d84160b39359cb888b0ff6784218f32e3ee3e319979d2ba1bc5aba81"
+    },
+    "recordSpend.prover": {
+      "type": "file",
+      "size": 11277620,
+      "hash": "3b66a90805bd25de30cd1a1cc74b8d3383e4d6c76458882b3a1f56a75cd60e0a"
+    },
+    "recordSpend.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "624ff38e82fa59458844eb22b42bf5d3f77521d0f49e2c058b58fb1fc5f1a008"
+    },
+    "setSpendThreshold.prover": {
+      "type": "file",
+      "size": 11277250,
+      "hash": "f88b331bd7fa3869a00871d8201dfe3daeb564ffc1e7d86ef2fff447b909acf0"
+    },
+    "setSpendThreshold.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "742144bc7aa032ba841f220cb466bd22f2af970d69256ce7e07b10a90a2768ed"
+    }
+  }
+}

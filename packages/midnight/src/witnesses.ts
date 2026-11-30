@@ -1,4 +1,4 @@
-import { type WitnessContext } from "@midnight-ntwrk/midnight-js-protocol/compact-runtime";
+import { type WitnessContext } from "@midnight-ntwrk/midnight-js-protocol/v9/compact-runtime";
 import { type Ledger } from "../contract/src/managed/proofofattention/contract/index.js";
 import { type Ledger as RewardClearingLedger } from "../contract/src/managed/rewardclearing/contract/index.js";
 import { type Ledger as PreviewRightsLedger } from "../contract/src/managed/previewrightsthreshold/contract/index.js";

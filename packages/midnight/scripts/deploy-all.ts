@@ -2,14 +2,14 @@ import { randomBytes } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { getWalletSeed, logger, waitForDust } from "./bootstrap.js";
+import { getWalletSeed, logger } from "./bootstrap.js";
 import {
   buildSlopstreamStack,
   ProofOfAttentionApi,
   RewardClearingApi,
   PreviewRightsApi,
 } from "../src/index.js";
-import { fundFromFaucetAndWait, generateDust } from "../src/wallet.js";
+import { ensureFundsAndDust } from "../src/wallet.js";
 
 // Wave 3 deploy: all three contracts from one funded wallet, then write the
 // deployment record the verifier, /verify page, and judges all read.
@@ -45,23 +45,9 @@ const run = async (): Promise<void> => {
 
   const stack = await buildSlopstreamStack(seed, logger);
   try {
-    const unshieldedState = await fundFromFaucetAndWait(
-      stack.walletProvider,
-      logger,
-      { skipRequest: process.env.SKIP_FUNDS_REQUEST === "1" },
-    );
-    const dustTx = await generateDust(
-      stack.walletProvider,
-      seed,
-      unshieldedState,
-      logger,
-    );
-    if (dustTx) {
-      logger.info(`Dust generation registered (tx ${dustTx}). Waiting...`);
-    }
-    // Also covers restarts where UTXOs are already registered but the dust
-    // balance is not yet visible to the still-syncing dust sub-wallet.
-    await waitForDust(stack);
+    // Wallet SDK 2 / ledger 9: the same funded preprod wallet is synced across
+    // the in-place fork; register UTXOs only if no dust is visible after sync.
+    await ensureFundsAndDust(stack.walletProvider, logger);
 
     // Join when an address env var is set (idempotent re-runs), else deploy.
     const poaAddress = process.env.PROOF_OF_ATTENTION_CONTRACT_ADDRESS;

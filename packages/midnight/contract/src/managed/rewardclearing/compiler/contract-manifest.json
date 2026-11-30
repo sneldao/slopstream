@@ -1,0 +1,79 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 3647,
+      "hash": "f64a4ac7ac89fc7c7ad9c754a0519e9aaef81bbe6b89c47818f009b0e8fb0e9b"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 2979,
+      "hash": "1f629f53d7c82281edbd0c525235c978e870cb919fd6190f4a3bf968a6f7dea1"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 77580,
+      "hash": "dd55ef5209054cf406ca866bdd239319009c45cc23efb14a9e5ba35e6fc9b63a"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 2587,
+      "hash": "c4aae015b5de9491c4d6d83be1d2f9e5739b1d857448efff5237f00319797ad2"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "claimReward.bzkir": {
+      "type": "file",
+      "size": 2444,
+      "hash": "f4a4fcd8362b367c340d25a2b5d5ea9ae18836bd754a01e74ed9f43f5a328bbe"
+    },
+    "claimReward.zkir": {
+      "type": "file",
+      "size": 8663,
+      "hash": "fb3272993b7f9555687bf3e9cf7468fac591f8bb91cab91114404cf66dedb8f7"
+    },
+    "createRewardPool.bzkir": {
+      "type": "file",
+      "size": 975,
+      "hash": "f18025003c89e5cb5fab671834434ecc45322f9b47451e692ba3c20c5875eb38"
+    },
+    "createRewardPool.zkir": {
+      "type": "file",
+      "size": 3430,
+      "hash": "edbe527a18787e5229217e7c781445e82f0524b9de83b9548f9db7c12ab1251a"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "claimReward.prover": {
+      "type": "file",
+      "size": 11279004,
+      "hash": "8cebc6caac6ab70c1f861921a32b6f963d2914ab2ab800ac888fb30b3fad2756"
+    },
+    "claimReward.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "02dedc4fd509d8ea5a0b00ef458b3aa6edc3c0818ec5cd7a919b85635ff8495d"
+    },
+    "createRewardPool.prover": {
+      "type": "file",
+      "size": 11277535,
+      "hash": "63275ebbb30c835e3273aa18cbc52b2b7373255d139dccff9c8167865f5e1d6f"
+    },
+    "createRewardPool.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "fc3ac1cbb1f52689a0ade373fb1ddc59284bc6157a848644826a698b1bd992a0"
+    }
+  }
+}

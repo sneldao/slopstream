@@ -14,11 +14,11 @@ export type ImpureCircuits<PS> = {
     context: __compactRuntime.CircuitContext<PS>,
     segmentId_0: Uint8Array,
     challengeId_0: Uint8Array,
-  ): __compactRuntime.CircuitResults<PS, Uint8Array>;
+  ): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;
   setAttentionThreshold(
     context: __compactRuntime.CircuitContext<PS>,
     newThreshold_0: bigint,
-  ): __compactRuntime.CircuitResults<PS, []>;
+  ): Promise<__compactRuntime.CircuitResults<PS, []>>;
 };
 
 export type ProvableCircuits<PS> = {
@@ -26,11 +26,11 @@ export type ProvableCircuits<PS> = {
     context: __compactRuntime.CircuitContext<PS>,
     segmentId_0: Uint8Array,
     challengeId_0: Uint8Array,
-  ): __compactRuntime.CircuitResults<PS, Uint8Array>;
+  ): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;
   setAttentionThreshold(
     context: __compactRuntime.CircuitContext<PS>,
     newThreshold_0: bigint,
-  ): __compactRuntime.CircuitResults<PS, []>;
+  ): Promise<__compactRuntime.CircuitResults<PS, []>>;
 };
 
 export type PureCircuits = {
@@ -42,16 +42,16 @@ export type Circuits<PS> = {
     context: __compactRuntime.CircuitContext<PS>,
     sk_0: Uint8Array,
     sequence_0: Uint8Array,
-  ): __compactRuntime.CircuitResults<PS, Uint8Array>;
+  ): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;
   submitAttentionProof(
     context: __compactRuntime.CircuitContext<PS>,
     segmentId_0: Uint8Array,
     challengeId_0: Uint8Array,
-  ): __compactRuntime.CircuitResults<PS, Uint8Array>;
+  ): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;
   setAttentionThreshold(
     context: __compactRuntime.CircuitContext<PS>,
     newThreshold_0: bigint,
-  ): __compactRuntime.CircuitResults<PS, []>;
+  ): Promise<__compactRuntime.CircuitResults<PS, []>>;
 };
 
 export type Ledger = {
@@ -66,10 +66,6 @@ export type Ledger = {
   readonly sequence: bigint;
 };
 
-export type ContractReferenceLocations = any;
-
-export declare const contractReferenceLocations: ContractReferenceLocations;
-
 export declare class Contract<
   PS = any,
   W extends Witnesses<PS> = Witnesses<PS>,
@@ -81,10 +77,13 @@ export declare class Contract<
   constructor(witnesses: W);
   initialState(
     context: __compactRuntime.ConstructorContext<PS>,
-  ): __compactRuntime.ConstructorResult<PS>;
+  ): Promise<__compactRuntime.ConstructorResult<PS>>;
 }
 
 export declare function ledger(
   state: __compactRuntime.StateValue | __compactRuntime.ChargedState,
 ): Ledger;
 export declare const pureCircuits: PureCircuits;
+export declare const expectedVk: Record<string, string>;
+export declare const circuitSignatures: __compactRuntime.CircuitSignatures;
+export declare const declaredInterfaces: __compactRuntime.DeclaredInterfaces;

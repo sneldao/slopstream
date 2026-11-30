@@ -15,7 +15,7 @@
 // Stripe-confirmed top-ups); qualification is proven in-circuit against
 // the committed spend.
 
-pragma language_version 0.23;
+pragma language_version 0.28;
 
 import CompactStandardLibrary;
 

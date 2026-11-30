@@ -10,12 +10,14 @@ import {
   findDeployedContract,
   type FoundContract,
 } from "@midnight-ntwrk/midnight-js-contracts";
-import { setNetworkId } from "@midnight-ntwrk/midnight-js-network-id";
 import { levelPrivateStateProvider } from "@midnight-ntwrk/midnight-js-level-private-state-provider";
 import { indexerPublicDataProvider } from "@midnight-ntwrk/midnight-js-indexer-public-data-provider";
 import { httpClientProofProvider } from "@midnight-ntwrk/midnight-js-http-client-proof-provider";
 import { NodeZkConfigProvider } from "@midnight-ntwrk/midnight-js-node-zk-config-provider";
-import { type ContractAddress } from "@midnight-ntwrk/midnight-js-protocol/compact-runtime";
+import {
+  type ContractAddress,
+  ContractState,
+} from "@midnight-ntwrk/midnight-js-protocol/v9/compact-runtime";
 import { assertIsContractAddress } from "@midnight-ntwrk/midnight-js-utils";
 import { type MidnightProviders } from "@midnight-ntwrk/midnight-js-types";
 
@@ -130,8 +132,6 @@ export const buildSlopstreamStack = async (
   logger: MinimalLogger,
 ): Promise<SlopstreamStack> => {
   assertMidnightEndpointsConfigured();
-  setNetworkId(preprodEnvironment.networkId);
-
   // The previous hardcoded fallback password was removed: it protected the
   // LevelDB private-state/signing-key store for everyone identically. The
   // stack refuses to start without an explicitly configured password.
@@ -143,10 +143,11 @@ export const buildSlopstreamStack = async (
   }
 
   const walletProvider = await MidnightWalletProvider.build(
+    logger as never,
     preprodEnvironment,
     walletSeed,
   );
-  await walletProvider.start();
+  await walletProvider.start(false);
 
   const publicDataProvider = indexerPublicDataProvider(
     preprodEnvironment.indexer,
@@ -181,6 +182,10 @@ export const buildSlopstreamStack = async (
       ),
       walletProvider,
       midnightProvider: walletProvider,
+      config: {
+        networkId: preprodEnvironment.networkId,
+        ttlSeconds: 3600,
+      },
     };
   };
 
@@ -218,9 +223,6 @@ export class ProofOfAttentionApi {
   ) {
     this.deployedContractAddress =
       deployedContract.deployTxData.public.contractAddress;
-    providers.privateStateProvider.setContractAddress(
-      this.deployedContractAddress,
-    );
   }
 
   readonly deployedContractAddress: ContractAddress;
@@ -238,7 +240,7 @@ export class ProofOfAttentionApi {
       ),
     });
     return new ProofOfAttentionApi(
-      deployed as DeployedAttentionContract,
+      deployed as unknown as DeployedAttentionContract,
       providers,
       logger,
     );
@@ -262,7 +264,7 @@ export class ProofOfAttentionApi {
       ),
     });
     return new ProofOfAttentionApi(
-      deployed as DeployedAttentionContract,
+      deployed as unknown as DeployedAttentionContract,
       providers,
       logger,
     );
@@ -278,21 +280,20 @@ export class ProofOfAttentionApi {
     segmentId: Uint8Array,
     challengeId: Uint8Array,
   ): Promise<AttentionProofReceipt> {
-    const existing = await this.providers.privateStateProvider.get(
-      proofOfAttentionPrivateStateKey,
-    );
+    const existing = await this.providers.privateStateProvider
+      .forContract(this.deployedContractAddress)
+      .get(proofOfAttentionPrivateStateKey);
     if (existing === null) {
       throw new Error(
         "Missing private state; deploy or join the contract first",
       );
     }
-    await this.providers.privateStateProvider.set(
-      proofOfAttentionPrivateStateKey,
-      {
+    await this.providers.privateStateProvider
+      .forContract(this.deployedContractAddress)
+      .set(proofOfAttentionPrivateStateKey, {
         ...existing,
         listenerSecret: randomBytes(32),
-      },
-    );
+      });
 
     this.logger?.info("Submitting attention proof to Midnight...");
     const txData = await this.deployedContract.callTx.submitAttentionProof(
@@ -316,7 +317,11 @@ export class ProofOfAttentionApi {
       await this.providers.publicDataProvider.queryContractState(
         this.deployedContractAddress,
       );
-    return contractState != null ? ledger(contractState.data) : null;
+    return contractState != null
+      ? ledger(
+          contractState.contractState.deserialize({ v9: ContractState }).data,
+        )
+      : null;
   }
 }
 
@@ -333,9 +338,6 @@ export class RewardClearingApi {
   ) {
     this.deployedContractAddress =
       deployedContract.deployTxData.public.contractAddress;
-    providers.privateStateProvider.setContractAddress(
-      this.deployedContractAddress,
-    );
   }
 
   readonly deployedContractAddress: ContractAddress;
@@ -353,7 +355,7 @@ export class RewardClearingApi {
       ),
     });
     return new RewardClearingApi(
-      deployed as DeployedRewardClearingContract,
+      deployed as unknown as DeployedRewardClearingContract,
       providers,
       logger,
     );
@@ -377,7 +379,7 @@ export class RewardClearingApi {
       ),
     });
     return new RewardClearingApi(
-      deployed as DeployedRewardClearingContract,
+      deployed as unknown as DeployedRewardClearingContract,
       providers,
       logger,
     );
@@ -408,21 +410,20 @@ export class RewardClearingApi {
     bidId: Uint8Array,
     amountCents: bigint,
   ): Promise<AttentionProofReceipt> {
-    const existing = await this.providers.privateStateProvider.get(
-      rewardClearingPrivateStateKey,
-    );
+    const existing = await this.providers.privateStateProvider
+      .forContract(this.deployedContractAddress)
+      .get(rewardClearingPrivateStateKey);
     if (existing === null) {
       throw new Error(
         "Missing private state; deploy or join the contract first",
       );
     }
-    await this.providers.privateStateProvider.set(
-      rewardClearingPrivateStateKey,
-      {
+    await this.providers.privateStateProvider
+      .forContract(this.deployedContractAddress)
+      .set(rewardClearingPrivateStateKey, {
         ...existing,
         claimSecret: randomBytes(32),
-      },
-    );
+      });
 
     const txData = await this.deployedContract.callTx.claimReward(
       bidId,
@@ -442,7 +443,9 @@ export class RewardClearingApi {
         this.deployedContractAddress,
       );
     return contractState != null
-      ? rewardClearingLedger(contractState.data)
+      ? rewardClearingLedger(
+          contractState.contractState.deserialize({ v9: ContractState }).data,
+        )
       : null;
   }
 }
@@ -460,9 +463,6 @@ export class PreviewRightsApi {
   ) {
     this.deployedContractAddress =
       deployedContract.deployTxData.public.contractAddress;
-    providers.privateStateProvider.setContractAddress(
-      this.deployedContractAddress,
-    );
   }
 
   readonly deployedContractAddress: ContractAddress;
@@ -477,7 +477,7 @@ export class PreviewRightsApi {
       initialPrivateState: createPreviewRightsPrivateState(randomBytes(32), 0n),
     });
     return new PreviewRightsApi(
-      deployed as DeployedPreviewRightsContract,
+      deployed as unknown as DeployedPreviewRightsContract,
       providers,
       logger,
     );
@@ -498,7 +498,7 @@ export class PreviewRightsApi {
       initialPrivateState: createPreviewRightsPrivateState(randomBytes(32), 0n),
     });
     return new PreviewRightsApi(
-      deployed as DeployedPreviewRightsContract,
+      deployed as unknown as DeployedPreviewRightsContract,
       providers,
       logger,
     );
@@ -534,21 +534,20 @@ export class PreviewRightsApi {
   async proveQualification(
     actualSpendCents: bigint,
   ): Promise<ContractCallReceipt> {
-    const existing = await this.providers.privateStateProvider.get(
-      previewRightsPrivateStateKey,
-    );
+    const existing = await this.providers.privateStateProvider
+      .forContract(this.deployedContractAddress)
+      .get(previewRightsPrivateStateKey);
     if (existing === null) {
       throw new Error(
         "Missing private state; deploy or join the contract first",
       );
     }
-    await this.providers.privateStateProvider.set(
-      previewRightsPrivateStateKey,
-      {
+    await this.providers.privateStateProvider
+      .forContract(this.deployedContractAddress)
+      .set(previewRightsPrivateStateKey, {
         ...existing,
         actualSpendCents,
-      },
-    );
+      });
     const txData = await this.deployedContract.callTx.proveQualification();
     return {
       contractAddress: this.deployedContractAddress,
@@ -563,7 +562,9 @@ export class PreviewRightsApi {
         this.deployedContractAddress,
       );
     return contractState != null
-      ? previewRightsLedger(contractState.data)
+      ? previewRightsLedger(
+          contractState.contractState.deserialize({ v9: ContractState }).data,
+        )
       : null;
   }
 }
