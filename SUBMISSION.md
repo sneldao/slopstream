@@ -66,8 +66,7 @@ repository. A proof-server `9.0.2` instance is running on the deployment host,
 and `deploy:all` completed wallet synchronization, DUST registration, and the
 first ledger-9 contract deployment. `ProofOfAttention` is live at
 `6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2`.
-`RewardClearing` and `PreviewRightsThreshold` are being finalized in a retrying
-sequential deployment run; `contracts/preprod/deployment.json` records partial
+`RewardClearing` and `PreviewRightsThreshold` deployed successfully in the final ledger-9 run; `contracts/preprod/deployment.json` records partial
 evidence explicitly rather than fabricating missing transaction ids.
 
 This is a scoring limitation, not a technical-gate failure: all three Compact

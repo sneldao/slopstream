@@ -43,8 +43,8 @@ infrastructure change.
 The ledger-9 deployment run completed wallet synchronization and DUST
 registration, then deployed `ProofOfAttention` at
 `6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2`.
-The remaining two contracts are being finalized in a sequential retrying run.
-Missing transaction ids remain explicitly marked rather than fabricated.
+The remaining two contracts deployed successfully in the final ledger-9 run.
+All three contract addresses and deployment transaction ids are recorded in `contracts/preprod/deployment.json`.
 
 If deployment completes after this file is written, the JSON should contain
 real contract addresses and deployment transaction hashes, and `/verify` can

@@ -65,8 +65,7 @@ imports `@slopstream/verifier/server` as a workspace package export.
 Check `contracts/preprod/deployment.json`. It now contains partial live
 ledger-9 evidence: `ProofOfAttention` deployed at
 `6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2`.
-Treat the remaining placeholder/pending fields as incomplete rather than
-inferring success.
+All three contract addresses and deployment transaction ids are now recorded.
 The ledger-9 migration and deployment wiring are still judgeable in
 `packages/midnight/src/`, and the deployment command is:
 
