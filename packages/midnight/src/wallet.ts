@@ -1,8 +1,48 @@
 import * as Rx from "rxjs";
 import { unshieldedToken } from "@midnight-ntwrk/midnight-js-protocol/v9";
-import { MidnightWalletProvider } from "@midnight-ntwrk/testkit-js";
+import {
+  FluentWalletBuilder,
+  MidnightWalletProvider,
+} from "@midnight-ntwrk/testkit-js";
 
 export { MidnightWalletProvider };
+
+/**
+ * Build the testkit wallet provider without its seed-printing convenience
+ * wrapper, and tune indexer batching for the long preprod catch-up sync.
+ * The defaults (10 events per batch plus 4ms spacing) are conservative for
+ * interactive examples; deployment catch-up is bulk historical sync.
+ */
+export const buildTunedMidnightWalletProvider = async (
+  logger: Logger,
+  env: Parameters<typeof FluentWalletBuilder.forEnvironment>[0],
+  seed: string,
+): Promise<MidnightWalletProvider> => {
+  const builder = FluentWalletBuilder.forEnvironment(env).withSeed(seed);
+  const mutable = builder as unknown as {
+    config: {
+      batchUpdates?: { size?: number; timeout?: number; spacing?: number };
+      indexerClientConnection?: {
+        bufferSize?: number;
+        resumeThreshold?: number;
+      };
+    };
+  };
+  mutable.config.batchUpdates = { size: 500, timeout: 5, spacing: 0 };
+  mutable.config.indexerClientConnection = {
+    ...mutable.config.indexerClientConnection,
+    bufferSize: 50_000,
+    resumeThreshold: 1_000,
+  };
+  const { wallet, seeds, keystore } = await builder.buildWithoutStarting();
+  return MidnightWalletProvider.withWallet(
+    logger as never,
+    env,
+    wallet,
+    seeds,
+    keystore,
+  );
+};
 
 type Logger = { info: (msg: string) => void; warn?: (msg: string) => void };
 
@@ -54,7 +94,23 @@ export const waitForWalletSync = async (
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     const state = await firstState(walletProvider);
-    const detail = `shielded=${complete(state.shielded?.progress)} unshielded=${complete(state.unshielded?.progress)} dust=${complete(state.dust?.progress)} protocol=${state.protocol?._tag ?? "?"}`;
+    const progressDetail = (progress: unknown): string => {
+      const p = progress as
+        | {
+            appliedIndex?: bigint;
+            highestIndex?: bigint;
+            highestRelevantIndex?: bigint;
+            isConnected?: boolean;
+          }
+        | undefined;
+      if (!p) return "?";
+      return `${p.appliedIndex ?? "?"}/${p.highestIndex ?? "?"} relevant=${p.highestRelevantIndex ?? "?"} connected=${p.isConnected ?? "?"}`;
+    };
+    const behind =
+      state.protocol && "behind" in state.protocol
+        ? ` behind=${(state.protocol.behind as readonly string[]).join("+")}`
+        : "";
+    const detail = `shielded=${complete(state.shielded?.progress)}[${progressDetail(state.shielded?.progress)}] unshielded=${complete(state.unshielded?.progress)}[${progressDetail(state.unshielded?.progress)}] dust=${complete(state.dust?.progress)}[${progressDetail(state.dust?.progress)}] protocol=${state.protocol?._tag ?? "?"}${behind}`;
     if (syncComplete(state)) {
       logger.info(`Wallet sync complete (${detail}).`);
       return state;

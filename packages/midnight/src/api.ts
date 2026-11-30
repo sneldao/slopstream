@@ -58,7 +58,10 @@ import {
   type RewardClearingCircuitKeys,
   type PreviewRightsCircuitKeys,
 } from "./env.js";
-import { MidnightWalletProvider } from "./wallet.js";
+import {
+  buildTunedMidnightWalletProvider,
+  type MidnightWalletProvider,
+} from "./wallet.js";
 
 export type AttentionProviders = MidnightProviders<
   AttentionCircuitKeys,
@@ -142,8 +145,8 @@ export const buildSlopstreamStack = async (
     );
   }
 
-  const walletProvider = await MidnightWalletProvider.build(
-    logger as never,
+  const walletProvider = await buildTunedMidnightWalletProvider(
+    logger,
     preprodEnvironment,
     walletSeed,
   );
