@@ -1,74 +1,58 @@
 # Proof — What Was Proven, Where, How to Recheck
 
-> Updated at Wave 3 submission. Counts below are filled when circuits + tests land.
+## Wave 3 technical facts
+
+| Item | Wave 3 state |
+| --- | --- |
+| Compact compiler | `0.36.1` |
+| Compact language | `0.28.0` |
+| Compact runtime | `0.21.0` |
+| midnight-js | `5.0.1` |
+| Wallet SDK | `2.0.1` |
+| proof-server | `9.0.2` |
+| Network target | preprod, ledger 9 |
+| Contracts | 3 |
+| Exported circuits | 10 |
+
+Preprod upgraded in place to ledger 9 on 2026-11-09. The previous ledger-8 /
+midnight-js-4 deployment path failed at network-parameter deserialization;
+the current repository contains the ledger-9 migration rather than hiding that
+infrastructure change.
 
 ## Circuits
 
-| Contract                         | Circuits                                                          | Status  |
-| -------------------------------- | ----------------------------------------------------------------- | ------- |
-| `ProofOfAttention.compact`       | `submitAttentionProof`, `setAttentionThreshold` (+ verifier-gate) | preprod |
-| `RewardClearing.compact`         | `createRewardPool`, `claimReward`                                 | preprod |
-| `PreviewRightsThreshold.compact` | spend commitment + threshold proof                                | preprod |
+| Contract | Circuits |
+| --- | --- |
+| `ProofOfAttention.compact` | `submitAttentionProof`, `setAttentionThreshold`, `publicKey` |
+| `RewardClearing.compact` | `createRewardPool`, `claimReward`, `publicKey` |
+| `PreviewRightsThreshold.compact` | `recordSpend`, `proveQualification`, `setSpendThreshold`, `publicKey` |
 
-Total: 10 circuits (3 ProofOfAttention + 3 RewardClearing + 4 PreviewRightsThreshold).
+## Verification performed before submission
 
-Toolchain: Compact 0.31.1 / language 0.23 / proof-server 8.1.3 / midnight-js 4.1.x.
-Network: preprod via Blockfrost-hosted indexer/RPC (`MIDNIGHT_BLOCKFROST_PROJECT_ID` required — Midnight's own endpoints were decommissioned 2026-10-09).
+| Suite | Result |
+| --- | --- |
+| `node --test contracts/test/*.test.mjs` | 18/18 passing |
+| `pnpm --filter @slopstream/midnight typecheck` | passing |
+| `pnpm --filter @slopstream/midnight build` | passing |
+| `pnpm --filter @slopstream/verifier test` | 6/6 passing |
+| `pnpm --filter @slopstream/api test` | 111/111 passing after building verifier |
 
-Build:
+## Live deployment evidence
 
-```bash
-compactc contracts/src/ProofOfAttention.compact ./out/proofofattention
-compactc contracts/src/RewardClearing.compact ./out/rewardclearing
-compactc contracts/src/PreviewRightsThreshold.compact ./out/previewrightsthreshold
-# or, from the repo root: pnpm --filter @slopstream/midnight compact
-```
+`contracts/preprod/deployment.json` is the authoritative deployment record.
+At the final documentation pass it still contained placeholders while the
+ledger-9 wallet sync/deployment was in flight. That is intentionally explicit:
+no fabricated addresses or transaction hashes are claimed.
 
-## Tests
-
-| Suite                                                                                                  | Runner        | Result             |
-| ------------------------------------------------------------------------------------------------------ | ------------- | ------------------ |
-| `contracts/test/*.test.mjs` (domain tags, revert strings, window-shift, threshold-flip, refusal codes) | `node --test` | 18 / 18 pass       |
-| `apps/verifier` stub + midnight suites                                                                 | vitest        | 6 / 6 pass         |
-| `apps/api` money/auction/clearing/verifier/evergreen suites                                            | vitest        | 95 / 95 pass       |
-| `apps/generator` provider + asset + creative suites                                                    | vitest        | 100 / 100 pass     |
-| `apps/orchestrator` scheduler, rotation and encore suites                                              | vitest        | 67 / 67 pass       |
-| `apps/web` reducer, surfaces, copy, connection-state and manifest suites                               | vitest        | 76 / 76 pass       |
-| `apps/asset-uploader` R2 worker suites                                                                 | vitest        | 5 / 5 pass         |
-| **Workspace total** (`pnpm -r test`)                                                                   | vitest        | **349 / 349 pass** |
-
-## Live evidence (preprod)
-
-Deployment record: `contracts/preprod/deployment.json`.
-
-| Contract               | Address | Deploy tx |
-| ---------------------- | ------- | --------- |
-| ProofOfAttention       | _TBD_   | _TBD_     |
-| RewardClearing         | _TBD_   | _TBD_     |
-| PreviewRightsThreshold | _TBD_   | _TBD_     |
-
-Sample verified receipt: nullifier `midnight_<hex>` → check at `/verify`.
+If deployment completes after this file is written, the JSON should contain
+real contract addresses and deployment transaction hashes, and `/verify` can
+be used with a `midnight_<hex>` nullifier from a real receipt.
 
 ## Honest limits
 
-- Backend ledger is authoritative for clearing during the hackathon; on-chain
-  counters are corroborating evidence + non-repudiation, not independent settlement.
-- `RewardClearing` weights are computed off-chain; the contract verifies the claim,
-  it does not recompute shares (acceptable: balances are internal, no fiat leaves).
-- Visitor-wallet writes need DUST in that wallet; preprod deployment runs from our
-  wallet via CI.
-- A buyer colluding with a supplier (fake attention event) is non-repudiable once
-  recorded, not prevented. Timing of events is correlatable by observers.
-- Not audited. Not mainnet.
-
-## What changed since our previous submission
-
-Round labels: the hackathon round we are submitting into is **Wave 2**; our
-internal notes called this same scope "Wave 3" because we built ahead of it.
-
-- Previous round: `ProofOfAttention` compiled and SDK-wired, preprod deploy
-  attempted and stalled on wallet sync (the stated milestone for this round).
-- This round: preprod deploy of **all three** contracts — `ProofOfAttention`,
-  `RewardClearing`, `PreviewRightsThreshold` — plus verifier-key gating,
-  Compact-mirroring `node:test` suites, `txHash` provenance on receipts, the
-  `/verify` page, deck + video.
+- Backend clearing remains authoritative during the hackathon.
+- On-chain records provide auditability/non-repudiation, not yet independent
+  settlement.
+- `BidClearing.compact` remains a sketch, not a hidden claim.
+- Visitor-wallet writes are not yet funded end-user wallets.
+- Not audited; preprod only.

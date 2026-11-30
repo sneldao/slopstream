@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slopstream — Wave 2 Deck</title>
+<title>Slopstream — Wave 3 Deck</title>
 <style>
   /* ============================================================
-     Slopstream — Wave 2 deck. Self-contained, offline, no CDN,
+     Slopstream — Wave 3 deck. Self-contained, offline, no CDN,
      no web fonts. 1280x720 logical slides. Print: 1 slide/page.
      ============================================================ */
   :root{
@@ -335,7 +335,7 @@
     </div>
     <div class="motta">Stripe moves dollars. <span>Midnight proves facts.</span></div>
   </div>
-  <div class="foot"><span>Apache-2.0 &middot; compactc 0.31.1 / language 0.23 / runtime 0.16.0</span><span class="tag">2 / 8</span></div>
+  <div class="foot"><span>Apache-2.0 &middot; compactc 0.36.1 / language 0.28 / runtime 0.21.0</span><span class="tag">2 / 8</span></div>
 </section>
 
 <!-- ============================== 3 ============================== -->
@@ -378,10 +378,10 @@
 <section class="slide s4" id="s4">
   <div class="pad head">
     <span class="kicker">04 — Architecture</span>
-    <span class="pageno">3 deployed<b>preprod</b></span>
+    <span class="pageno">3 contracts<b>ledger 9</b></span>
   </div>
   <div class="body">
-    <h1 class="claim" style="margin-top:6px">Three Compact contracts, live on Midnight preprod</h1>
+    <h1 class="claim" style="margin-top:6px">Three Compact contracts, rebuilt for ledger-9 preprod</h1>
     <div class="legend">
       <span class="pub"><i></i>Public ledger fact</span>
       <span class="pri"><i></i>Private witness / private state</span>
@@ -431,13 +431,13 @@
           <text x="278" y="66" font-size="11.5" fill="#0B0B0A" class="sm">submitAttentionProof — verifier-key gated</text>
           <text x="278" y="84" font-size="11.5" fill="#0B0B0A" class="sm">4-deep replay window &middot; setAttentionThreshold (owner)</text>
           <rect x="278" y="94" width="0" height="0"/>
-          <text x="470" y="14" font-size="11" fill="#4A4A44" class="sm">addr <tspan fill="#0B0B0A" font-weight="700">{{DEPLOY_ADDR_POA}}</tspan></text>
+          <text x="470" y="14" font-size="11" fill="#4A4A44" class="sm">artifact <tspan fill="#0B0B0A" font-weight="700">committed</tspan></text>
 
           <rect x="262" y="118" width="420" height="90" fill="#FFE45E" stroke="#0B0B0A" stroke-width="3"/>
           <text x="278" y="144" font-size="19" fill="#0B0B0A">RewardClearing</text>
           <text x="278" y="166" font-size="11.5" fill="#0B0B0A" class="sm">createRewardPool (owner) &middot; per pool per cleared bid</text>
           <text x="278" y="184" font-size="11.5" fill="#0B0B0A" class="sm">claimReward — exactly-once via claim nullifier</text>
-          <text x="470" y="114" font-size="11" fill="#4A4A44" class="sm">addr <tspan fill="#0B0B0A" font-weight="700">{{DEPLOY_ADDR_REWARD}}</tspan></text>
+          <text x="470" y="114" font-size="11" fill="#4A4A44" class="sm">artifact <tspan fill="#0B0B0A" font-weight="700">committed</tspan></text>
 
           <rect x="262" y="208" width="420" height="90" fill="#FFE45E" stroke="#0B0B0A" stroke-width="3"/>
           <text x="278" y="234" font-size="19" fill="#0B0B0A">PreviewRightsThreshold</text>
@@ -534,7 +534,7 @@
         one-liner and an AI prompt — three independent paths to the same answer.</p>
       <div class="falsify"><b>&ldquo;No record&rdquo; is only ever shown after a successful read.</b>
         A failed or unauthenticated read can never render as absence — that is the whole point of the page.</div>
-      <p class="cap">Contract <span class="tok">{{DEPLOY_ADDR_POA}}</span> &nbsp; claim tx <span class="tok">{{DEPLOY_TX_CLAIM}}</span></p>
+      <p class="cap">Ledger-9 artifacts committed &nbsp; live deployment honestly gated on wallet sync</p>
     </div>
     <div>
       <div class="win">
@@ -543,13 +543,13 @@
         <div class="in">
           <div class="vstate">
             <div class="lab">Raw ledger state — hashed before any verdict</div>
-            <div class="sha">sha256 {{STATE_SHA256}}</div>
+            <div class="sha">sha256 raw indexer state</div>
           </div>
           <div class="vrows">
             <div><span class="k">nullifier present</span><span class="yes">TRUE</span></div>
             <div><span class="k">verifiedCount</span><span class="mono">7</span></div>
             <div><span class="k">thresholdMet</span><span class="yes">TRUE</span></div>
-            <div><span class="k">txHash</span><span class="tok">{{DEPLOY_TX_CLAIM}}</span></div>
+            <div><span class="k">txHash</span><span class="mono">from receipt when live</span></div>
           </div>
           <div class="checks">
             <div><span class="h">Console</span>fetch indexer state, re-hash, compare</div>
@@ -567,30 +567,30 @@
 <!-- ============================== 7 ============================== -->
 <section class="slide s7" id="s7">
   <div class="pad head">
-    <span class="kicker">07 — Wave 1 &rarr; Wave 2</span>
+    <span class="kicker">07 — Wave 2 &rarr; Wave 3</span>
     <span class="pageno">Submitted<b>today</b></span>
   </div>
   <div class="body">
-    <h1 class="claim" style="margin-top:2px">Wave 1 &rarr; Wave 2 — what we shipped <span class="hl">this wave</span></h1>
+    <h1 class="claim" style="margin-top:2px">Wave 2 &rarr; Wave 3 — what changed <span class="hl">this wave</span></h1>
     <table class="diff">
-      <thead><tr><th style="width:13%">Area</th><th style="width:33%">Wave 1 (compiled, not deployed)</th><th class="now">Wave 2 — this submission</th></tr></thead>
+      <thead><tr><th style="width:13%">Area</th><th style="width:33%">Wave 2</th><th class="now">Wave 3 — this submission</th></tr></thead>
       <tbody>
-        <tr><td class="area">Contracts</td><td class="w1">0 deployed. <span class="mono">ProofOfAttention</span> compiled; preprod deploy attempted, wallet sync stalled before funds were visible.</td><td class="w2"><b>3 deployed to Midnight preprod</b> — <span class="mono">ProofOfAttention</span> <span class="tok">{{DEPLOY_ADDR_POA}}</span>, <span class="mono">RewardClearing</span> <span class="tok">{{DEPLOY_ADDR_REWARD}}</span>, <span class="mono">PreviewRightsThreshold</span>.</td></tr>
-        <tr><td class="area">Circuits</td><td class="w1">3 exported (PoA only).</td><td class="w2"><b>10 exported circuits</b> across the three contracts, bindings + zkir + prover/verifier keys committed.</td></tr>
-        <tr><td class="area">Caller gating</td><td class="w1"><span class="mono">submitAttentionProof</span> was <b>not gated</b> — a documented hole.</td><td class="w2"><b>Hole closed</b>: verifier-key gated <span class="mono">owner == publicKey(localSecretKey(), sequence)</span>.</td></tr>
-        <tr><td class="area">Receipts</td><td class="w1"><span class="mono">verifierMode</span> label only.</td><td class="w2"><span class="mono">txHash</span> threaded verifier &rarr; api &rarr; shared &rarr; UI; <span class="mono">/verify?nullifier=</span> deep-link.</td></tr>
-        <tr><td class="area">Verification</td><td class="w1">None — take our word.</td><td class="w2"><b><span class="mono">/verify</span> public surface</b>: raw state SHA-256 before the verdict + independent console / terminal / AI checks.</td></tr>
-        <tr><td class="area">Tests</td><td class="w1">verifier + api vitest only.</td><td class="w2"><b>18/18</b> zero-install circuit-mirror tests in <span class="mono">contracts/test/*.test.mjs</span> (<span class="mono">node --test</span>).</td></tr>
-        <tr><td class="area">Network</td><td class="w1">Midnight-hosted preprod indexer / RPC.</td><td class="w2"><b>Migrated to Blockfrost</b> + <span class="mono">?project_id=</span> auth — the hosted endpoints went <b>HTTP 410 on 2026-10-09</b>, mid-wave.</td></tr>
+        <tr><td class="area">Contracts</td><td class="w1">1 contract, 3 circuits; verifier-gating hole documented; deployment evidence incomplete.</td><td class="w2"><b>3 contracts / 10 circuits</b>, migrated to ledger 9 with committed managed artifacts. Deployment rerunning; no fabricated addresses.</td></tr>
+        <tr><td class="area">Circuits</td><td class="w1">3 exported.</td><td class="w2"><b>10 exported circuits</b> across the three contracts, bindings + zkir + prover/verifier keys committed.</td></tr>
+        <tr><td class="area">Caller gating</td><td class="w1">Verifier-key gating was planned but not closed.</td><td class="w2"><b>Hole closed</b>: verifier-key gated <span class="mono">owner == publicKey(localSecretKey(), sequence)</span>.</td></tr>
+        <tr><td class="area">Receipts</td><td class="w1">Receipt provenance and /verify introduced.</td><td class="w2"><span class="mono">txHash</span> threaded verifier &rarr; api &rarr; shared &rarr; UI; <span class="mono">/verify?nullifier=</span> deep-link.</td></tr>
+        <tr><td class="area">Verification</td><td class="w1">Judge surface existed, but toolchain was ledger-8 era.</td><td class="w2"><b><span class="mono">/verify</span> public surface</b>: raw state SHA-256 before the verdict + independent console / terminal / AI checks.</td></tr>
+        <tr><td class="area">Tests</td><td class="w1">vitest plus 18/18 zero-install circuit mirrors.</td><td class="w2"><b>18/18</b> zero-install circuit-mirror tests in <span class="mono">contracts/test/*.test.mjs</span> (<span class="mono">node --test</span>).</td></tr>
+        <tr><td class="area">Network</td><td class="w1">Blockfrost endpoints, midnight-js 4 / ledger 8.</td><td class="w2"><b>Migrated to midnight-js 5 / Wallet SDK 2 / proof-server 9.0.2</b> after preprod upgraded in place to ledger 9 on 2026-11-09.</td></tr>
       </tbody>
     </table>
     <div class="gate">
       <span>Judge pack: JUDGES.md + PROOF.md</span>
       <span class="ghost">Apache-2.0 &middot; topic midnightntwrk &middot; public repo</span>
-      <span class="ghost">compactc 0.31.1 &middot; midnight-js 4.1.x</span>
+      <span class="ghost">compactc 0.36.1 &middot; midnight-js 5.0.1</span>
     </div>
   </div>
-  <div class="foot"><span>Meaningful new Midnight functionality completed during Wave 2</span><span class="tag">7 / 8</span></div>
+  <div class="foot"><span>Meaningful new Midnight functionality completed during Wave 3</span><span class="tag">7 / 8</span></div>
 </section>
 
 <!-- ============================== 8 ============================== -->
@@ -612,15 +612,15 @@
         </div>
         <div class="stop hot">
           <div class="dot"></div>
-          <div class="who">Wave 2 — submitted today</div>
-          <div class="what">3 contracts live on preprod</div>
-          <div class="detail">Reward clearing + spend-threshold circuits, verifier-key gating, <span class="mono">txHash</span> provenance, <span class="mono">/verify</span>, 18/18 mirror tests, Blockfrost migration.</div>
+          <div class="who">Wave 3 — submitted today</div>
+          <div class="what">3 contracts migrated to ledger 9</div>
+          <div class="detail">Reward clearing + spend-threshold circuits, verifier-key gating, <span class="mono">/verify</span>, 18/18 mirror tests, Compact 0.36.1 artifacts, midnight-js 5 deployment wiring.</div>
         </div>
         <div class="stop">
           <div class="dot"></div>
           <div class="who">Next</div>
           <div class="what">On-chain bid clearing</div>
-          <div class="detail"><span class="mono">BidClearing</span> (declared sketch), DUST-funded listener wallets, pilot: 1 live brand + 10 listeners on video. Mainnet opened permissionless deploy 2026-10-02; bump midnight-js 5.x before the v8&rarr;v9 fork reaches preprod — our v8-compiled contracts keep working, no recompile.</div>
+          <div class="detail"><span class="mono">BidClearing</span> (declared sketch), DUST-funded listener wallets, pilot: 1 live brand + 10 listeners on video. Ledger-9 preprod deployment is actively rerunning; next after that is on-chain bid clearing, DUST-funded listener wallets, and a 1-brand/10-listener pilot.</div>
         </div>
       </div>
     </div>

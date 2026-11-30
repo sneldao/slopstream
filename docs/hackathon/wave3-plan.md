@@ -5,6 +5,26 @@
 > Rubric: Engineering 40% / QA 15% / Product 15% / UX 15% / Comms 10% / BD 5%.
 > Gate: ≥1 compiling Compact contract + `midnightntwrk` topic + public repo + deck + demo video + Apache-2.0.
 
+## Emergency priority reset — 2026-11-30
+
+The user reports approximately four hours remain before the AKINDO Wave 3
+submission deadline. Treat the platform deadline as authoritative; the public
+program copy has inconsistent Wave 3 date tables. Base StocksMaxxing /
+Ticker Show media generation is paused and must not consume this window.
+
+Immediate priority order:
+
+1. triage the preprod deploy blocker for at most 30–45 minutes;
+2. update the Wave 3 submission package honestly;
+3. render the deck;
+4. record a proof-first demo video;
+5. verify and push the public repository;
+6. submit before the final minutes.
+
+Deployment is valuable evidence but not the formal technical gate. If deploy
+cannot be fixed quickly, submit with compiling contracts, tests, `/verify`,
+and an honest deployment-status note rather than missing the deadline.
+
 ## Why Wave 1 lost
 
 Six Wave 1 winners vs Slopstream (Oct 19, 2026 review):
@@ -54,10 +74,13 @@ Say so plainly (honesty scored).
 - [x] Toolchain pinned: compactc 0.31.1 / language 0.23 / midnight-js 4.1.x
       (README + PROOF.md). All 3 compiled to `packages/midnight/contract/src/managed/`.
 - [ ] Deploy all 3 to preprod → commit `contracts/preprod/deployment.json`
-      (addresses + tx hashes). **READY on nuncio-vultr** — repo at HEAD,
-      proof-server upgraded to 8.1.3, deploy.env has seed + password; the only
-      missing piece is a `MIDNIGHT_BLOCKFROST_PROJECT_ID` (create a Midnight
-      Preprod project at blockfrost.io). See "Deploy runbook" below.
+      (addresses + tx hashes). **BLOCKED on nuncio-vultr as of 2026-11-30** —
+      proof-server 8.1.3 is running and the wallet reached chain tip with dust,
+      but the latest deploy process exited because
+      `MIDNIGHT_PRIVATE_STATE_PASSWORD` fails the SDK complexity rule (only
+      two of the required three character classes). An earlier run also hit
+      `InvalidDustSpendProof`; the strict-sync fix is committed. No real
+      `deployment.json` exists yet. See "Deploy runbook" below.
 - [x] `packages/midnight` deploy/join/submit wiring for all 3
       (`providersFor(contract)`, `deploy:all` script writes deployment.json);
       receipts carry `txHash` end-to-end (verifier → api → shared → UI).

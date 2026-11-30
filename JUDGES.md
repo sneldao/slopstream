@@ -1,8 +1,8 @@
 # Judges — Verify Slopstream in 5 Minutes
 
-> Target commit: record with `git rev-parse HEAD` at submission time.
-> Clean checkout required. No wallet / chain access needed for compile + tests;
-> preprod reads need public indexer only.
+> Use the commit identified by `git rev-parse HEAD` in the submitted public
+> repository. Compile/tests require no wallet. Live preprod reads require only
+> the public indexer configuration described in `packages/midnight/src/env.ts`.
 
 ## 1. Pin the commit
 
@@ -10,58 +10,67 @@
 git rev-parse HEAD
 ```
 
-## 2. Compile the contracts
+## 2. Inspect or recompile the Compact contracts
+
+Current toolchain: **compactc 0.36.1 / Compact language 0.28 / runtime 0.21**.
 
 ```bash
-# install: https://docs.midnight.network — compactc 0.31.1 (language 0.23)
 compactc --version
-pnpm --filter @slopstream/midnight compact   # compiles all three contracts
-# or individually:
-compactc contracts/src/ProofOfAttention.compact ./out/proofofattention
-compactc contracts/src/RewardClearing.compact ./out/rewardclearing
-compactc contracts/src/PreviewRightsThreshold.compact ./out/previewrightsthreshold
+compactc contracts/src/ProofOfAttention.compact /tmp/proofofattention
+compactc contracts/src/RewardClearing.compact /tmp/rewardclearing
+compactc contracts/src/PreviewRightsThreshold.compact /tmp/previewrights
 ```
 
-Expected: `Compiling N circuits:` + `compiler/ contract/ keys/ zkir/` in each out dir.
-Precompiled artifacts for all three are also committed under
-`packages/midnight/contract/src/managed/` if you only want to run tests.
+Expected: compiler `0.36.1`, language `0.28.0`, runtime `0.21.0` in each
+`compiler/contract-info.json`. Precompiled managed artifacts are committed at
+`packages/midnight/contract/src/managed/` so judges do not need the compiler
+just to inspect or run the TypeScript integration.
 
-## 3. Run the circuit-mirror tests (no install)
+## 3. Run the zero-install circuit-mirror tests
 
 ```bash
 node --test contracts/test/*.test.mjs
 ```
 
-Expected: all pass (counts in `PROOF.md`).
+Expected at submission: **18/18 passing**. These tests mirror the domain tags,
+revert strings, replay-window behavior, threshold flips, and refusal codes.
 
-## 4. Run the API + verifier suites
+## 4. Run the app-level verifier path
 
 ```bash
+pnpm install --frozen-lockfile
 pnpm --filter @slopstream/shared build
+pnpm --filter @slopstream/verifier build
 pnpm --filter @slopstream/verifier test
 pnpm --filter @slopstream/api test
 ```
 
-## 5. Verify a real proof (no trust in us)
+The verifier must be built before the API integration test because the API
+imports `@slopstream/verifier/server` as a workspace package export.
 
-1. Open `/verify?nullifier=<nullifier-from-receipt>`.
-2. Page shows raw state SHA-256 + byte offset + raw bytes BEFORE verdict
-   (falsifiable commitments — mismatched indexer state is caught).
-3. Four independent checks: in-browser button, console snippet,
-   terminal one-liner, AI-assistant prompt. The button runs our code;
-   the snippet does not.
-4. `No record found` appears ONLY when state was read and has no entry;
-   indexer failures are reported as failures, never as absence.
+## 5. Inspect the privacy design
 
-## 6. Live loop (stub vs midnight)
+- `contracts/src/ProofOfAttention.compact` — attention proof, nullifier replay
+  window, verifier-key gate.
+- `contracts/src/RewardClearing.compact` — reward pool and exactly-once claim
+  nullifier.
+- `contracts/src/PreviewRightsThreshold.compact` — spend commitment and
+  boolean threshold proof.
+- `apps/web/app/verify/page.tsx` — independent verification surface.
+- `apps/verifier/src/midnightVerifier.ts` — structural checks first, then
+  on-chain proof recording; listener secrets do not leave the verifier process.
 
-- Stub: `VERIFIER_MODE=stub` — typed JSON checks, `verifierMode: "stub"`.
-- Midnight: `VERIFIER_MODE=midnight` + `PROOF_OF_ATTENTION_CONTRACT_ADDRESS`
-  (from `contracts/preprod/deployment.json`) — receipts carry
-  `verifierMode: "midnight"`, `midnight_<nullifier>` proof ID + tx hash.
-- Never label a stub receipt "Verified by Midnight".
+## 6. Deployment evidence
 
-## Deployment record
+Check `contracts/preprod/deployment.json`. If it still contains placeholder
+values, treat live deployment as incomplete rather than inferring success.
+The ledger-9 migration and deployment wiring are still judgeable in
+`packages/midnight/src/`, and the deployment command is:
 
-See `contracts/preprod/deployment.json` for contract addresses + tx hashes.
-See `PROOF.md` for circuit counts, test counts, and live evidence.
+```bash
+pnpm --filter @slopstream/midnight deploy:all
+```
+
+The command requires a funded preprod wallet seed, Blockfrost configuration,
+and proof-server `9.0.2`; it is not expected to run in a judge's zero-config
+offline review.

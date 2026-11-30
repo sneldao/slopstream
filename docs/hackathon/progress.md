@@ -677,3 +677,25 @@ boot — that's why acme→acme_industries, free→slop_co, oblong→oblong_food
 Still pending: the assets-host LE cert for `slopstream-assets.*` is
 unissued (media for NEW generated content only; evergreen media is
 served via the gateway and works).
+
+## 2026-11-30 — Wave 3 emergency priority reset
+
+User reports approximately four hours remain before the AKINDO Wave 3
+submission deadline. Base StocksMaxxing / Ticker Show media generation is
+paused until after the Midnight window; the fal image pass is deferred and no
+new paid generation should run today.
+
+Alignment decision: the long-term architecture remains complementary — Base
+for public provenance/community media, Midnight for private attention proofs
+and settlement. For this deadline, however, Ticker Show work is not meaningful
+new Midnight functionality and must stay out of the Wave 3 submission critical
+path.
+
+Deployment triage on `nuncio-vultr` found the preprod deploy is not merely
+slow. The older `deploy-all10` process failed with `InvalidDustSpendProof`;
+the later strict-sync run reached chain tip and dust balance, then exited
+because `MIDNIGHT_PRIVATE_STATE_PASSWORD` failed the SDK password-complexity
+rule (only two of three required character classes). No real
+`contracts/preprod/deployment.json` exists yet. The proof-server process is
+still running. Immediate submission priorities are deploy triage (time-boxed),
+Wave 3 docs, deck render, proof-first video, verification, push, and submit.
