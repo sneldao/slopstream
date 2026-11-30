@@ -1,9 +1,18 @@
 import * as Rx from "rxjs";
 import { unshieldedToken } from "@midnight-ntwrk/midnight-js-protocol/v9";
 import {
+  DEFAULT_DUST_OPTIONS,
   FluentWalletBuilder,
   MidnightWalletProvider,
+  WalletFactory,
+  WalletSeeds,
 } from "@midnight-ntwrk/testkit-js";
+import { createKeystore } from "@midnightntwrk/wallet-sdk";
+import { CustomDustWallet } from "@midnightntwrk/wallet-sdk-dust-wallet";
+import {
+  SyncService,
+  V2Builder,
+} from "@midnightntwrk/wallet-sdk-dust-wallet/v2";
 
 export { MidnightWalletProvider };
 
@@ -18,34 +27,64 @@ export const buildTunedMidnightWalletProvider = async (
   env: Parameters<typeof FluentWalletBuilder.forEnvironment>[0],
   seed: string,
 ): Promise<MidnightWalletProvider> => {
-  const builder = FluentWalletBuilder.forEnvironment(env).withSeed(seed);
-  const mutable = builder as unknown as {
+  const baseBuilder = FluentWalletBuilder.forEnvironment(env);
+  const mutable = baseBuilder as unknown as {
     config: {
       batchUpdates?: { size?: number; timeout?: number; spacing?: number };
-      skipLedgerV8DustHistory?: boolean;
       indexerClientConnection?: {
         bufferSize?: number;
         resumeThreshold?: number;
       };
     };
   };
-  mutable.config.batchUpdates = { size: 500, timeout: 5, spacing: 0 };
-  // Preprod crossed to ledger 9 on 2026-11-09. This deployer does not need
-  // its ledger-8 dust transaction history to deploy now; starting dust sync at
-  // the fork boundary avoids replaying millions of irrelevant pre-fork events.
-  mutable.config.skipLedgerV8DustHistory = true;
-  mutable.config.indexerClientConnection = {
-    ...mutable.config.indexerClientConnection,
+  const config = mutable.config;
+  config.batchUpdates = { size: 500, timeout: 5, spacing: 0 };
+  config.indexerClientConnection = {
+    ...config.indexerClientConnection,
     bufferSize: 50_000,
     resumeThreshold: 1_000,
   };
-  const { wallet, seeds, keystore } = await builder.buildWithoutStarting();
+
+  const seeds = WalletSeeds.fromMasterSeed(seed);
+  const unshieldedKeystore = createKeystore(
+    { kind: "schnorr", secret: seeds.unshielded },
+    env.walletNetworkId,
+  );
+
+  // Ledger-9 dust supports a projections-based eventless sync. This is the
+  // fast path measured by Midnight's own SDK issue reports at ~30 seconds to
+  // catch up, versus hours replaying the global DUST event stream. Preprod is
+  // already past the fork, so a single-variant ledger-9 dust wallet is the
+  // right deployment-time tradeoff here.
+  const dustBuilder = new V2Builder()
+    .withDefaults()
+    .withSync(
+      SyncService.makeEventLessSyncService,
+      SyncService.makeEventLessSyncCapability,
+    )
+    .withStartAuxDefaults();
+
+  const [shieldedWallet, unshieldedWallet] = await Promise.all([
+    WalletFactory.createShieldedWallet(config as never, seeds.shielded),
+    WalletFactory.createUnshieldedWallet(config as never, unshieldedKeystore),
+  ]);
+  const dustWallet = CustomDustWallet(
+    { ...(config as object), costParameters: DEFAULT_DUST_OPTIONS } as never,
+    dustBuilder,
+  ).startWithSeed(seeds.dust);
+  const wallet = await WalletFactory.createWalletFacade(
+    config as never,
+    shieldedWallet,
+    unshieldedWallet,
+    dustWallet as never,
+  );
+
   return MidnightWalletProvider.withWallet(
     logger as never,
     env,
     wallet,
     seeds,
-    keystore,
+    unshieldedKeystore,
   );
 };
 
