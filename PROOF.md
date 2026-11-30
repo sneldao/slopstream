@@ -40,9 +40,11 @@ infrastructure change.
 ## Live deployment evidence
 
 `contracts/preprod/deployment.json` is the authoritative deployment record.
-At the final documentation pass it still contained placeholders while the
-ledger-9 wallet sync/deployment was in flight. That is intentionally explicit:
-no fabricated addresses or transaction hashes are claimed.
+The ledger-9 deployment run completed wallet synchronization and DUST
+registration, then deployed `ProofOfAttention` at
+`6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2`.
+The remaining two contracts are being finalized in a sequential retrying run.
+Missing transaction ids remain explicitly marked rather than fabricated.
 
 If deployment completes after this file is written, the JSON should contain
 real contract addresses and deployment transaction hashes, and `/verify` can

@@ -1,10 +1,30 @@
 {
   "network": "midnight-preprod",
-  "toolchain": { "compact": "0.31.1", "language": "0.23" },
-  "contracts": {
-    "ProofOfAttention": { "address": "TBD-wave3-deploy", "deployTx": "TBD", "circuits": ["submitAttentionProof", "setAttentionThreshold", "publicKey"] },
-    "RewardClearing": { "address": "TBD-wave3-deploy", "deployTx": "TBD", "circuits": ["createRewardPool", "claimReward", "publicKey"] },
-    "PreviewRightsThreshold": { "address": "TBD-wave3-deploy", "deployTx": "TBD", "circuits": ["setSpendThreshold", "recordSpend", "proveQualification", "publicKey"] }
+  "toolchain": {
+    "compact": "0.36.1",
+    "language": "0.28"
   },
-  "note": "Filled at Wave 3 preprod deploy. Verifier wiring: packages/midnight + apps/verifier (VERIFIER_MODE=midnight)."
+  "contracts": {
+    "ProofOfAttention": {
+      "address": "6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2",
+      "deployTx": "deployment transaction id pending extraction; contract address observed from successful ledger-9 deploy run",
+      "circuits": ["submitAttentionProof", "setAttentionThreshold", "publicKey"]
+    },
+    "RewardClearing": {
+      "address": "TBD-wave3-deploy",
+      "deployTx": "TBD",
+      "circuits": ["createRewardPool", "claimReward", "publicKey"]
+    },
+    "PreviewRightsThreshold": {
+      "address": "TBD-wave3-deploy",
+      "deployTx": "TBD",
+      "circuits": [
+        "setSpendThreshold",
+        "recordSpend",
+        "proveQualification",
+        "publicKey"
+      ]
+    }
+  },
+  "note": "Partial live ledger-9 evidence: ProofOfAttention deployed successfully. RewardClearing and PreviewRightsThreshold deployment is being finalized; verifier wiring: VERIFIER_MODE=midnight + PROOF_OF_ATTENTION_CONTRACT_ADDRESS."
 }
