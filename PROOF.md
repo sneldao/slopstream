@@ -2,17 +2,17 @@
 
 ## Wave 3 technical facts
 
-| Item | Wave 3 state |
-| --- | --- |
-| Compact compiler | `0.36.1` |
-| Compact language | `0.28.0` |
-| Compact runtime | `0.21.0` |
-| midnight-js | `5.0.1` |
-| Wallet SDK | `2.0.1` |
-| proof-server | `9.0.2` |
-| Network target | preprod, ledger 9 |
-| Contracts | 3 |
-| Exported circuits | 10 |
+| Item              | Wave 3 state      |
+| ----------------- | ----------------- |
+| Compact compiler  | `0.36.1`          |
+| Compact language  | `0.28.0`          |
+| Compact runtime   | `0.21.0`          |
+| midnight-js       | `5.0.1`           |
+| Wallet SDK        | `2.0.1`           |
+| proof-server      | `9.0.2`           |
+| Network target    | preprod, ledger 9 |
+| Contracts         | 3                 |
+| Exported circuits | 10                |
 
 Preprod upgraded in place to ledger 9 on 2026-11-09. The previous ledger-8 /
 midnight-js-4 deployment path failed at network-parameter deserialization;
@@ -21,34 +21,33 @@ infrastructure change.
 
 ## Circuits
 
-| Contract | Circuits |
-| --- | --- |
-| `ProofOfAttention.compact` | `submitAttentionProof`, `setAttentionThreshold`, `publicKey` |
-| `RewardClearing.compact` | `createRewardPool`, `claimReward`, `publicKey` |
+| Contract                         | Circuits                                                              |
+| -------------------------------- | --------------------------------------------------------------------- |
+| `ProofOfAttention.compact`       | `submitAttentionProof`, `setAttentionThreshold`, `publicKey`          |
+| `RewardClearing.compact`         | `createRewardPool`, `claimReward`, `publicKey`                        |
 | `PreviewRightsThreshold.compact` | `recordSpend`, `proveQualification`, `setSpendThreshold`, `publicKey` |
 
 ## Verification performed before submission
 
-| Suite | Result |
-| --- | --- |
-| `node --test contracts/test/*.test.mjs` | 18/18 passing |
-| `pnpm --filter @slopstream/midnight typecheck` | passing |
-| `pnpm --filter @slopstream/midnight build` | passing |
-| `pnpm --filter @slopstream/verifier test` | 6/6 passing |
-| `pnpm --filter @slopstream/api test` | 111/111 passing after building verifier |
+| Suite                                          | Result                                  |
+| ---------------------------------------------- | --------------------------------------- |
+| `node --test contracts/test/*.test.mjs`        | 18/18 passing                           |
+| `pnpm --filter @slopstream/midnight typecheck` | passing                                 |
+| `pnpm --filter @slopstream/midnight build`     | passing                                 |
+| `pnpm --filter @slopstream/verifier test`      | 6/6 passing                             |
+| `pnpm --filter @slopstream/api test`           | 111/111 passing after building verifier |
 
 ## Live deployment evidence
 
 `contracts/preprod/deployment.json` is the authoritative deployment record.
-The ledger-9 deployment run completed wallet synchronization and DUST
-registration, then deployed `ProofOfAttention` at
-`6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2`.
-The remaining two contracts deployed successfully in the final ledger-9 run.
-All three contract addresses and deployment transaction ids are recorded in `contracts/preprod/deployment.json`.
+The ledger-9 deployment run completed wallet synchronization, DUST
+registration, and deployment of all three contracts. It records the contract
+addresses and deployment transaction ids for `ProofOfAttention`,
+`RewardClearing`, and `PreviewRightsThreshold`.
 
-If deployment completes after this file is written, the JSON should contain
-real contract addresses and deployment transaction hashes, and `/verify` can
-be used with a `midnight_<hex>` nullifier from a real receipt.
+The public `/verify` surface is prefilled with the deployed
+`ProofOfAttention` contract. Once a real receipt exists, its
+`midnight_<hex>` nullifier can be checked there against public preprod state.
 
 ## Honest limits
 

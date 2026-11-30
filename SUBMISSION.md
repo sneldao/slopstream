@@ -14,16 +14,16 @@ programmable privacy.
 
 ## Wave 2 → Wave 3 progress
 
-| Area | Wave 2 submission | Wave 3 submission |
-| --- | --- | --- |
-| Contracts | 1 (`ProofOfAttention`) | 3 (`ProofOfAttention`, `RewardClearing`, `PreviewRightsThreshold`) |
-| Exported circuits | 3 | 10 |
-| Caller gating | documented hole | verifier-key/owner gating in circuits |
-| Verification | receipt label only | tx hash threaded end-to-end plus `/verify` independent-check surface |
-| Tests | app suites | app suites plus zero-install circuit mirrors |
-| Network | midnight-js 4 / ledger 8 | **midnight-js 5 / Wallet SDK 2 / ledger 9 migration** |
-| Toolchain | Compact 0.31.1, language 0.23 | **Compact 0.36.1, language 0.28, runtime 0.21** |
-| Proof server | 8.1.3 | **9.0.2** |
+| Area              | Wave 2 submission             | Wave 3 submission                                                    |
+| ----------------- | ----------------------------- | -------------------------------------------------------------------- |
+| Contracts         | 1 (`ProofOfAttention`)        | 3 (`ProofOfAttention`, `RewardClearing`, `PreviewRightsThreshold`)   |
+| Exported circuits | 3                             | 10                                                                   |
+| Caller gating     | documented hole               | verifier-key/owner gating in circuits                                |
+| Verification      | receipt label only            | tx hash threaded end-to-end plus `/verify` independent-check surface |
+| Tests             | app suites                    | app suites plus zero-install circuit mirrors                         |
+| Network           | midnight-js 4 / ledger 8      | **midnight-js 5 / Wallet SDK 2 / ledger 9 migration**                |
+| Toolchain         | Compact 0.31.1, language 0.23 | **Compact 0.36.1, language 0.28, runtime 0.21**                      |
+| Proof server      | 8.1.3                         | **9.0.2**                                                            |
 
 The ledger-9 migration is meaningful Wave 3 work, not a version bump for its
 own sake: preprod upgraded in place to ledger 9 on 2026-11-09, so the previous
@@ -61,17 +61,20 @@ The contracts themselves are in `contracts/src/` and declare
 
 ## Deployment status at submission
 
-The funded preprod wallet and ledger-9 deployment scripts are in this
-repository. A proof-server `9.0.2` instance is running on the deployment host,
-and `deploy:all` completed wallet synchronization, DUST registration, and the
-first ledger-9 contract deployment. `ProofOfAttention` is live at
-`6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2`.
-`RewardClearing` and `PreviewRightsThreshold` deployed successfully in the final ledger-9 run; `contracts/preprod/deployment.json` records partial
-evidence explicitly rather than fabricating missing transaction ids.
+Ledger-9 preprod deployment is complete. `contracts/preprod/deployment.json`
+is the authoritative record and contains all three contract addresses and
+deployment transaction ids:
 
-This is a scoring limitation, not a technical-gate failure: all three Compact
-contracts compile successfully, their artifacts are committed, circuit-mirror
-tests pass, and the verifier/application integration is testable locally.
+- `ProofOfAttention` — `6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2`
+- `RewardClearing` — `7ea8e4e2549fc3b4cc95833affd7b83d135d8a66a5781d390d1eb394ef44c2af`
+- `PreviewRightsThreshold` — `a0ca6b795bf31eac4ef3586533ef99d2a1cbd55672bac3c2b8a2dc1493b1d9db`
+
+The public `/verify` surface is prefilled with the deployed
+`ProofOfAttention` contract and exposes the committed deployment evidence,
+so judges do not need to copy contract identifiers out of the repository.
+All three Compact contracts compile successfully, their artifacts are
+committed, circuit-mirror tests pass, and the verifier/application integration
+is testable locally.
 
 ## Honest limits
 
@@ -85,8 +88,7 @@ tests pass, and the verifier/application integration is testable locally.
 
 ## Roadmap
 
-Next: complete the ledger-9 preprod deployment, record live nullifier/tx-hash
-evidence in `/verify`, move bid clearing on-chain, and run a small pilot with
-one live brand and ten listeners.
+Next: record live nullifier/tx-hash evidence in `/verify`, move bid clearing
+on-chain, and run a small pilot with one live brand and ten listeners.
 
 License: Apache-2.0. Repository topic: `midnightntwrk`.

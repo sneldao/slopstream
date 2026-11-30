@@ -62,12 +62,13 @@ imports `@slopstream/verifier/server` as a workspace package export.
 
 ## 6. Deployment evidence
 
-Check `contracts/preprod/deployment.json`. It now contains partial live
-ledger-9 evidence: `ProofOfAttention` deployed at
-`6deba7642eb0ce2fc46c0948c13825ffdd175eac71ee61d13321d93ccc198fc2`.
-All three contract addresses and deployment transaction ids are now recorded.
-The ledger-9 migration and deployment wiring are still judgeable in
-`packages/midnight/src/`, and the deployment command is:
+Check `contracts/preprod/deployment.json`. It contains completed live
+ledger-9 evidence: all three contract addresses and deployment transaction
+ids for `ProofOfAttention`, `RewardClearing`, and `PreviewRightsThreshold`.
+The public `/verify` page is prefilled with the deployed `ProofOfAttention`
+contract and links back to that committed record. The ledger-9 migration and
+deployment wiring are judgeable in `packages/midnight/src/`, and the
+deployment command is:
 
 ```bash
 pnpm --filter @slopstream/midnight deploy:all
