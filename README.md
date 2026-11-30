@@ -38,7 +38,7 @@ $ REWARD
 5. Correct answers produce a verification result that the attention condition was satisfied.
 6. Once a segment clears its attention threshold the advertiser spend clears — and up to 80% flows into a listener reward pool.
 
-Attention is verified by three real Midnight contracts (Compact language 0.23, compiled against the preprod toolchain): `ProofOfAttention.compact` records each verified listener as an on-chain nullifier — the listener secret is an ephemeral witness that lives only in the prover's private state (rotated every submission); just a ZK proof and the replay-protecting nullifier land on-chain, and segment/challenge binding is proven in-circuit, never disclosed — and flips a public threshold flag that the backend watches before clearing advertiser spend. Replays are rejected against a 4-deep window of recently accepted nullifiers, and submission is caller-gated to the verifier key. `RewardClearing.compact` records per-listener reward claims as exactly-once nullifiers without revealing share weights, and `PreviewRightsThreshold.compact` lets a brand prove `spend >= threshold` while the amount itself never touches the ledger. On preprod the on-chain records are corroborating evidence: the backend's own ledger of graded attention events is authoritative for clearing. The verifier (`apps/verifier`) runs in two modes: `VERIFIER_MODE=stub` (typed JSON checks, for offline demos) and `VERIFIER_MODE=midnight` (submits real proofs to the deployed contract on Midnight preprod).
+Attention is verified by three real Midnight contracts (Compact language 0.28, compiled with compactc 0.36.1 for ledger-9 preprod): `ProofOfAttention.compact` records each verified listener as an on-chain nullifier — the listener secret is an ephemeral witness that lives only in the prover's private state (rotated every submission); just a ZK proof and the replay-protecting nullifier land on-chain, and segment/challenge binding is proven in-circuit, never disclosed — and flips a public threshold flag that the backend watches before clearing advertiser spend. Replays are rejected against a 4-deep window of recently accepted nullifiers, and submission is caller-gated to the verifier key. `RewardClearing.compact` records per-listener reward claims as exactly-once nullifiers without revealing share weights, and `PreviewRightsThreshold.compact` lets a brand prove `spend >= threshold` while the amount itself never touches the ledger. On preprod the on-chain records are corroborating evidence: the backend's own ledger of graded attention events is authoritative for clearing. The verifier (`apps/verifier`) runs in two modes: `VERIFIER_MODE=stub` (typed JSON checks, for offline demos) and `VERIFIER_MODE=midnight` (submits real proofs to the deployed contract on Midnight preprod).
 
 ## Positioning
 
@@ -69,7 +69,7 @@ Setup: `pnpm install`, then `pnpm dev:web` / `pnpm dev:api` / `pnpm dev:verifier
 
 ## Midnight Buildathon — judge evaluation guide
 
-Slopstream is entered in the Midnight Buildathon. **This is our Wave 2 submission (submitted 2026-10-19)**; the Wave 3 window opens Oct 27. Note that our internal notes call this scope "Wave 3" because we built ahead of the round — the form-ready Wave 1 → Wave 2 framing is in [docs/hackathon/wave2-submission.md](docs/hackathon/wave2-submission.md). This section is the fastest path for a judge to evaluate the Midnight integration; see [JUDGES.md](JUDGES.md) for the 5-minute checklist and [SUBMISSION.md](SUBMISSION.md) for the diff table.
+Slopstream is entered in the Midnight Buildathon. **This is our Wave 3 submission (submitted 2026-11-30)**. The major Wave 3 delta is the ledger-9 migration: Compact 0.36.1 / language 0.28 / runtime 0.21, midnight-js 5.0.1, Wallet SDK 2.0.1, and proof-server 9.0.2, alongside the three-contract verified-attention architecture. This section is the fastest path for a judge to evaluate the Midnight integration; see [JUDGES.md](JUDGES.md) for the 5-minute checklist, [SUBMISSION.md](SUBMISSION.md) for the Wave 3 diff and honest deployment status, [deck/slopstream-wave3-deck.pdf](deck/slopstream-wave3-deck.pdf) for the deck, and [docs/slopstream-wave3-demo.mp4](docs/slopstream-wave3-demo.mp4) for the narrated video pitch.
 
 **The privacy story in one paragraph:** brands buy verified human attention, but neither the listener's identity nor their answers may ever touch a public ledger. `ProofOfAttention.compact` proves "a valid listener satisfied this segment's challenge" while keeping the listener secret, answer, and session in private state — only a replay-protecting nullifier, an aggregate count, and a threshold flag are disclosed. That is Midnight's dual-ledger model doing exactly what it is for: prove the fact, hide the person.
 
@@ -84,7 +84,7 @@ pnpm -r typecheck   # all packages, incl. contract bindings
 pnpm test           # 280+ tests incl. verifier stub + remote-verifier integration
 ```
 
-**Verify the contract compiles** (requires `compactc 0.31.1`, matching preprod runtime 0.16.0):
+**Verify the contract compiles** (requires `compactc 0.36.1`, matching ledger-9 runtime 0.21.0):
 
 ```sh
 pnpm --filter @slopstream/midnight compact
