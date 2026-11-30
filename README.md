@@ -2,6 +2,14 @@
 
 **A live marketplace for human attention.**
 
+## Frozen Wave 3 judging reference
+
+The Midnight Wave 3 submission is frozen at the `wave3-midnight-final` tag:
+<https://github.com/sneldao/slopstream/tree/wave3-midnight-final>. The static
+`wave3-midnight-judging` branch points at the same submission state. `main`
+may continue moving for post-deadline work, so judges should use the frozen
+reference for source review and deployment evidence.
+
 Brands bid for attention. AI creates the content. Humans prove they engaged with it. Slopstream shares the resulting value with them — distributing up to 80% of eligible advertising spend back to listeners as rewards.
 
 ## The pitch

@@ -1,12 +1,17 @@
 # Judges — Verify Slopstream in 5 Minutes
 
-> Use the commit identified by `git rev-parse HEAD` in the submitted public
-> repository. Compile/tests require no wallet. Live preprod reads require only
-> the public indexer configuration described in `packages/midnight/src/env.ts`.
+> Use the frozen `wave3-midnight-final` tag:
+> <https://github.com/sneldao/slopstream/tree/wave3-midnight-final>. The static
+> `wave3-midnight-judging` branch points at the same submission state. `main`
+> may move after the deadline. Compile/tests require no wallet. Live preprod
+> reads require only the public indexer configuration described in
+> `packages/midnight/src/env.ts`.
 
-## 1. Pin the commit
+## 1. Pin the frozen reference
 
 ```bash
+git fetch origin tag wave3-midnight-final
+git checkout wave3-midnight-final
 git rev-parse HEAD
 ```
 

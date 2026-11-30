@@ -3,6 +3,14 @@
 > Privacy-first attention settlement for a live AI-generated ad stream.
 > **Stripe moves dollars. Midnight proves facts.**
 
+## Frozen judging reference
+
+Use the `wave3-midnight-final` tag for this Wave 3 review:
+<https://github.com/sneldao/slopstream/tree/wave3-midnight-final>. The static
+`wave3-midnight-judging` branch points at the same state. `main` may continue
+moving after the deadline; the frozen reference is the judgeable Midnight
+submission.
+
 ## The privacy thesis
 
 Slopstream proves an ad slot met a verified-attention threshold **without
