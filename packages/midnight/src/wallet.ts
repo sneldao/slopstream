@@ -22,6 +22,7 @@ export const buildTunedMidnightWalletProvider = async (
   const mutable = builder as unknown as {
     config: {
       batchUpdates?: { size?: number; timeout?: number; spacing?: number };
+      skipLedgerV8DustHistory?: boolean;
       indexerClientConnection?: {
         bufferSize?: number;
         resumeThreshold?: number;
@@ -29,6 +30,10 @@ export const buildTunedMidnightWalletProvider = async (
     };
   };
   mutable.config.batchUpdates = { size: 500, timeout: 5, spacing: 0 };
+  // Preprod crossed to ledger 9 on 2026-11-09. This deployer does not need
+  // its ledger-8 dust transaction history to deploy now; starting dust sync at
+  // the fork boundary avoids replaying millions of irrelevant pre-fork events.
+  mutable.config.skipLedgerV8DustHistory = true;
   mutable.config.indexerClientConnection = {
     ...mutable.config.indexerClientConnection,
     bufferSize: 50_000,
