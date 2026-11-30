@@ -3252,6 +3252,54 @@ main.has-dock {
   word-break: break-all;
 }
 
+.verify-evidence {
+  border: 1px solid var(--edge-light);
+  border-radius: var(--r-md);
+  background: var(--veil-dark-3);
+}
+
+.verify-evidence summary {
+  padding: var(--s-3) var(--s-4);
+  color: var(--slop-lime);
+  font-size: var(--t-caption);
+  font-weight: var(--w-black);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.verify-evidence__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: 0 var(--s-4) var(--s-4);
+  border-top: 1px solid var(--edge-light);
+  padding-top: var(--s-3);
+}
+
+.verify-evidence__contract {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.verify-evidence__label {
+  color: var(--platform-text);
+  font-size: var(--t-caption);
+  font-weight: var(--w-black);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+.verify-evidence__link {
+  align-self: flex-start;
+  color: var(--slop-yellow);
+  font-size: var(--t-caption);
+  font-weight: var(--w-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .verify-section {
   display: flex;
   flex-direction: column;

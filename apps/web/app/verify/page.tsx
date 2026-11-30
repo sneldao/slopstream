@@ -9,6 +9,11 @@ import {
   normalizeNullifier,
   readNullifierWindow,
 } from "@/lib/verifyProof";
+import {
+  PREPROD_CONTRACTS,
+  PREPROD_DEPLOYMENT_RECORD_URL,
+  PROOF_OF_ATTENTION_CONTRACT_ADDRESS,
+} from "@/lib/preprodDeployment";
 
 const CHUNK = "\n";
 
@@ -75,7 +80,9 @@ function terminalLine(addr: string, nul: string): string {
 
 export default function VerifyPage() {
   const [nullifierInput, setNullifierInput] = useState("");
-  const [contractAddress, setContractAddress] = useState("");
+  const [contractAddress, setContractAddress] = useState(
+    PROOF_OF_ATTENTION_CONTRACT_ADDRESS,
+  );
   const [status, setStatus] = useState<VerifyStatus>({ kind: "idle" });
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -85,6 +92,11 @@ export default function VerifyPage() {
     const linked =
       params.get("nullifier") ?? params.get("proofId") ?? params.get("proof");
     if (linked) setNullifierInput(linked);
+    const linkedContract =
+      params.get("contract") ??
+      params.get("contractAddress") ??
+      params.get("address");
+    if (linkedContract) setContractAddress(linkedContract);
   }, []);
 
   const normalized = useMemo(
@@ -197,10 +209,36 @@ export default function VerifyPage() {
         </span>
         <h1 className="verify-title">Check a proof without trusting us</h1>
         <p className="verify-lede">
-          Paste a Midnight nullifier from any receipt. This page reads public
-          Midnight preprod state and searches the on-chain nullifier window —
+          Paste a Midnight nullifier from any receipt. This page is prefilled
+          with the deployed Wave 3 ProofOfAttention contract, reads public
+          Midnight preprod state, and searches the on-chain nullifier window —
           the same records any indexer query can return.
         </p>
+
+        <details className="verify-evidence">
+          <summary>
+            Ledger-9 preprod deployment complete · 3 contracts · 30 Nov 2026
+          </summary>
+          <div className="verify-evidence__body">
+            {PREPROD_CONTRACTS.map((contract) => (
+              <div key={contract.label} className="verify-evidence__contract">
+                <span className="verify-evidence__label">{contract.label}</span>
+                <span className="verify-mono">address {contract.address}</span>
+                <span className="verify-mono">
+                  deploy tx {contract.deployTx}
+                </span>
+              </div>
+            ))}
+            <a
+              className="verify-evidence__link"
+              href={PREPROD_DEPLOYMENT_RECORD_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Inspect the committed deployment record
+            </a>
+          </div>
+        </details>
 
         <div className="verify-field">
           <label className="verify-label" htmlFor="v-addr">
@@ -209,7 +247,7 @@ export default function VerifyPage() {
           <input
             id="v-addr"
             className="verify-input"
-            placeholder="from contracts/preprod/deployment.json"
+            placeholder="ProofOfAttention preprod contract address"
             value={contractAddress}
             onChange={(e) => setContractAddress(e.target.value)}
             aria-invalid={address.length > 0 && !addressValid}
@@ -262,8 +300,8 @@ export default function VerifyPage() {
             <>
               <span className="verify-verdict">No address entered</span>
               <span className="verify-hint">
-                The Wave 3 preprod deploy is pending — the address lands in
-                <code> contracts/preprod/deployment.json</code>.
+                The deployed ProofOfAttention address is normally prefilled.
+                Enter a contract address to inspect on-chain state.
               </span>
             </>
           )}
