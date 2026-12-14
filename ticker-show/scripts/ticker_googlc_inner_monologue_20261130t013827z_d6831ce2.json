@@ -1,0 +1,35 @@
+{
+  "channelId": "googlc-main",
+  "createdAt": "2026-11-30T01:38:27.517Z",
+  "disclosures": [
+    "Unofficial AI-generated parody/commentary.",
+    "Not affiliated with or endorsed by Alphabet, Google, Coinbase, Base, or Clanker.",
+    "Not financial advice. Reference data may be stale and is not an execution price."
+  ],
+  "factsUsed": ["isin", "multiplier", "totalSupply", "navPrice"],
+  "factualInputs": {
+    "adgmIsin": "AE000A4AV8D4",
+    "contractAddress": "0xb2000000000000000000002D0BA3164cc74f58B7",
+    "firstMintDate": "2026-08-12T12:55:49Z",
+    "isin": "US02079K3059",
+    "multiplier": 1.0003771186767842,
+    "navPrice": 278.20912736,
+    "navPriceUpdatedAt": "2026-11-30T01:37:51Z",
+    "totalSupply": 38329.89434757
+  },
+  "format": "certificate_inner_monologue",
+  "generation": {
+    "method": "human_authored_template",
+    "notes": "P0 deterministic template copy bound to the persisted source snapshot; media generation has not run yet."
+  },
+  "id": "ticker_googlc_inner_monologue_20261130t013827z_d6831ce2",
+  "script": "I am GOOGLc. I have an ISIN, a multiplier, a supply, and a reference value that updates whether or not I emotionally feel updated. Am I a share? A certificate? A token? A character? Somewhere beyond the glass, Alphabet remains Alphabet. I remain the representation with better lighting. Unofficial generated parody. Not financial advice; reference data may be stale.",
+  "scriptHash": "90a7c21f21130d5193f148cccb1d736215695346f8d611b20d7f4b5f9cfc18a5",
+  "sourceObservedAt": "2026-11-30T01:38:27.510Z",
+  "sourceSnapshotHash": "d6831ce2e87f129eb19814b78ee952a3b17b876db53d535cec3fa212ffd0118c",
+  "summary": "GOOGLc questions whether it is a share, certificate, token, meme, or character.",
+  "symbol": "GOOGLc",
+  "targetDurationSec": 25,
+  "title": "The Certificate's Inner Monologue",
+  "version": "slopstream.ticker-show-script.v1"
+}

@@ -1,0 +1,24 @@
+{
+  "navAgeSeconds": 36,
+  "observedAt": "2026-11-30T01:38:27.510Z",
+  "record": {
+    "adgmIsin": "AE000A4AV8D4",
+    "contractAddress": "0xb2000000000000000000002D0BA3164cc74f58B7",
+    "decimals": 8,
+    "description": "About Alphabet Inc. (Coinbase Tokenized Stock) (GOOGLc)\n\nAlphabet Inc. (Coinbase Tokenized Stock) is an onchain certificate that provides economic exposure to shares of Alphabet Inc. through a tokenized security issued by Coinbase Onchain SPV Ltd in the Abu Dhabi Global Market (ADGM).\n\nEach token initially represents a 1:1 beneficial interest in shares held in a segregated custody account with a regulated broker-dealer and custodian. The applicable share-to-token ratio may change over time to reflect reinvested distributions, fees, taxes, corporate actions, and other adjustments.\n\nThe token can be held and transferred through supported blockchain networks and used in decentralized finance markets. Dividends and other distributions received on the underlying shares are generally reinvested, after applicable taxes, fees, and expenses, with the resulting economic benefit reflected through an adjustment to the share-to-token ratio.\n\nWhat Is Alphabet Inc. (Coinbase Tokenized Stock)?\n\nAlphabet Inc. (Coinbase Tokenized Stock) is part of Coinbase’s onchain capital-markets infrastructure, designed to represent traditional financial instruments as regulated digital securities.\n\nThe token is a certificate over shares rather than a direct investment in Alphabet Inc. Each token represents a proportional beneficial interest in the pool of underlying shares and related property held on trust by Coinbase Onchain SPV Ltd. The underlying shares are held in segregated custody, while Onchain Marketplace Ltd operates the tokenization infrastructure and maintains the definitive legal ownership register in its capacity as a Central Securities Depositary.\n\nAuthorized Participants create tokens by delivering the corresponding underlying shares or subscription value. Eligible holders who satisfy applicable vesting, identity-verification, sanctions, and compliance requirements may redeem tokens for the underlying shares or through another supported settlement method.",
+    "firstMintDate": "2026-08-12T12:55:49Z",
+    "iconUrl": "https://metadata.coinbase.com/equity_icons/0e80e31df40f7c42b49a3c7f6d23c6351625d73f235aeb69006ddee9221702b0.png",
+    "isin": "US02079K3059",
+    "multiplier": 1.0003771186767842,
+    "name": "Alphabet Inc.",
+    "navPrice": 278.20912736,
+    "navPriceUpdatedAt": "2026-11-30T01:37:51Z",
+    "symbol": "GOOGLc",
+    "totalSupply": 38329.89434757
+  },
+  "recordHash": "4ecc85b295f02182c5fb4b4599128ed4a13803309c5ea0567a3edf9354060915",
+  "snapshotHash": "d6831ce2e87f129eb19814b78ee952a3b17b876db53d535cec3fa212ffd0118c",
+  "sourceUrl": "https://api.coinbase.com/v1/tokenized-stocks?page_size=500",
+  "symbol": "GOOGLc",
+  "version": "slopstream.tokenized-stock-snapshot.v1"
+}

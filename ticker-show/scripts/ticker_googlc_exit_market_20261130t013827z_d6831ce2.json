@@ -1,0 +1,35 @@
+{
+  "channelId": "googlc-main",
+  "createdAt": "2026-11-30T01:38:27.517Z",
+  "disclosures": [
+    "Unofficial AI-generated parody/commentary.",
+    "Not affiliated with or endorsed by Alphabet, Google, Coinbase, Base, or Clanker.",
+    "Not financial advice. Reference data may be stale and is not an execution price."
+  ],
+  "factsUsed": ["navPriceUpdatedAt", "totalSupply"],
+  "factualInputs": {
+    "adgmIsin": "AE000A4AV8D4",
+    "contractAddress": "0xb2000000000000000000002D0BA3164cc74f58B7",
+    "firstMintDate": "2026-08-12T12:55:49Z",
+    "isin": "US02079K3059",
+    "multiplier": 1.0003771186767842,
+    "navPrice": 278.20912736,
+    "navPriceUpdatedAt": "2026-11-30T01:37:51Z",
+    "totalSupply": 38329.89434757
+  },
+  "format": "exit_through_the_market",
+  "generation": {
+    "method": "human_authored_template",
+    "notes": "P0 deterministic template copy bound to the persisted source snapshot; media generation has not run yet."
+  },
+  "id": "ticker_googlc_exit_market_20261130t013827z_d6831ce2",
+  "script": "Tonight, GOOGLc noticed the timestamps. The reference value had a source. The supply had a hash. Even this sentence can be traced back to a snapshot. If the world is indexed, perhaps the exit is not a door but a citation. The Market says nothing, which is exactly what a market would say. Unofficial generated parody. Not financial advice; reference data may be stale.",
+  "scriptHash": "5d56bfe21d5313f7e08ef07b54bfc8eb83085153463705a35b2a402a867300ae",
+  "sourceObservedAt": "2026-11-30T01:38:27.510Z",
+  "sourceSnapshotHash": "d6831ce2e87f129eb19814b78ee952a3b17b876db53d535cec3fa212ffd0118c",
+  "summary": "GOOGLc begins to suspect that citations and snapshots are the walls of its world.",
+  "symbol": "GOOGLc",
+  "targetDurationSec": 27,
+  "title": "Exit Through the Market",
+  "version": "slopstream.ticker-show-script.v1"
+}

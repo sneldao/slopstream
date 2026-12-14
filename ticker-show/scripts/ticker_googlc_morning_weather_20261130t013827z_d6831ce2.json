@@ -1,0 +1,35 @@
+{
+  "channelId": "googlc-main",
+  "createdAt": "2026-11-30T01:38:27.517Z",
+  "disclosures": [
+    "Unofficial AI-generated parody/commentary.",
+    "Not affiliated with or endorsed by Alphabet, Google, Coinbase, Base, or Clanker.",
+    "Not financial advice. Reference data may be stale and is not an execution price."
+  ],
+  "factsUsed": ["navPrice", "navPriceUpdatedAt", "totalSupply", "multiplier"],
+  "factualInputs": {
+    "adgmIsin": "AE000A4AV8D4",
+    "contractAddress": "0xb2000000000000000000002D0BA3164cc74f58B7",
+    "firstMintDate": "2026-08-12T12:55:49Z",
+    "isin": "US02079K3059",
+    "multiplier": 1.0003771186767842,
+    "navPrice": 278.20912736,
+    "navPriceUpdatedAt": "2026-11-30T01:37:51Z",
+    "totalSupply": 38329.89434757
+  },
+  "format": "morning_market_weather",
+  "generation": {
+    "method": "human_authored_template",
+    "notes": "P0 deterministic template copy bound to the persisted source snapshot; media generation has not run yet."
+  },
+  "id": "ticker_googlc_morning_weather_20261130t013827z_d6831ce2",
+  "script": "GOOGLc wakes up inside Base beneath a bright synthetic ticker tape. The reference board reads $278.21, timestamped 01:37:51 UTC. The supply field reads 38,329.9, and the multiplier field reads 1.000377. Nobody explains the weather. The Market simply adjusts the sky. Unofficial generated parody. Not financial advice; reference data may be stale.",
+  "scriptHash": "c4a71cbfb4cfa108445871d3e1e3d55266c16c69bf79d096a35f3d8c4d25d5f6",
+  "sourceObservedAt": "2026-11-30T01:38:27.510Z",
+  "sourceSnapshotHash": "d6831ce2e87f129eb19814b78ee952a3b17b876db53d535cec3fa212ffd0118c",
+  "summary": "GOOGLc wakes beneath the market weather while public reference fields become environmental conditions.",
+  "symbol": "GOOGLc",
+  "targetDurationSec": 22,
+  "title": "Morning Market Weather",
+  "version": "slopstream.ticker-show-script.v1"
+}

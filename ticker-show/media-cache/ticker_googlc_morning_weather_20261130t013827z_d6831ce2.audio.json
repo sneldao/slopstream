@@ -1,0 +1,13 @@
+{
+  "audio": {
+    "byteLength": 466903,
+    "contentType": "audio/mpeg",
+    "key": "audio/c14625c0a64ebceb4e3301d4cd342f4eba3b2a0385aa48c3aa28b676d9b837b0.mp3",
+    "sha256": "c14625c0a64ebceb4e3301d4cd342f4eba3b2a0385aa48c3aa28b676d9b837b0"
+  },
+  "modelId": "eleven_flash_v2_5",
+  "scriptHash": "c4a71cbfb4cfa108445871d3e1e3d55266c16c69bf79d096a35f3d8c4d25d5f6",
+  "scriptId": "ticker_googlc_morning_weather_20261130t013827z_d6831ce2",
+  "version": "slopstream.ticker-show-audio-cache.v1",
+  "voiceId": "JBFqnCBsd6RMkjVDRZzb"
+}

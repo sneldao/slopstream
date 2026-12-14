@@ -105,6 +105,9 @@ importers:
 
   apps/orchestrator:
     dependencies:
+      "@elevenlabs/elevenlabs-js":
+        specifier: 2.65.0
+        version: 2.65.0
       "@slopstream/shared":
         specifier: workspace:*
         version: link:../../packages/shared
